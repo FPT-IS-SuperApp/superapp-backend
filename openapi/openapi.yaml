@@ -1,0 +1,46 @@
+# Viết trước khi code: sửa file này trước, rồi mới sửa route.
+# tests/test_contract.py so khớp file này với app FastAPI.
+openapi: 3.1.0
+info:
+  title: Super App API
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Process đang chạy (không kiểm tra database)
+      tags: [system]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Status" }
+  /health/ready:
+    get:
+      operationId: getReadiness
+      summary: Sẵn sàng nhận request (kết nối được database)
+      tags: [system]
+      responses:
+        "200":
+          description: Sẵn sàng
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Status" }
+        "503":
+          description: Không kết nối được database
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+components:
+  schemas:
+    Status:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, const: ok }
+    Error:
+      type: object
+      required: [detail]
+      properties:
+        detail: { type: string }

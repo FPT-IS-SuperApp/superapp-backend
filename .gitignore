@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node (chỉ dùng cho .railway/railway.ts)
+node_modules/
