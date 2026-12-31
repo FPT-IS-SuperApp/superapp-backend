@@ -1,0 +1,9 @@
+{
+  "name": "superapp-backend-infra",
+  "private": true,
+  "type": "module",
+  "description": "Chỉ dùng cho .railway/railway.ts; API và worker không cần Node",
+  "devDependencies": {
+    "railway": "^3.26.0"
+  }
+}

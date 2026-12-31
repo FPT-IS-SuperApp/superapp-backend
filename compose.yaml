@@ -1,0 +1,41 @@
+# Chỉ dùng để chạy local. Railway không đọc file này.
+x-app: &app
+  build: .
+  image: superapp-backend
+  environment:
+    DATABASE_URL: postgresql://postgres:postgres@db:5432/superapp
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: superapp
+    ports: ["127.0.0.1:5433:5432"] # 5433 để không trùng Postgres cài sẵn trên máy
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d superapp -h 127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *app
+    command: alembic upgrade head
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    <<: *app
+    command: python -m app.worker.main
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  db-data:
