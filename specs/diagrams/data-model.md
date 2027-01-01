@@ -115,7 +115,7 @@ erDiagram
   }
 ```
 
-Không lưu mật khẩu. `USAGE_EVENT` không lưu người mở. `CONSENT` và `AUDIT_LOG` chỉ thêm. Phòng thuộc module `release` (QD-78), dù nối nhiều với người dùng. `PUSH_DEVICE` còn phụ thuộc MT-3.
+Không lưu mật khẩu. `USAGE_EVENT` không lưu người mở. `CONSENT` và `AUDIT_LOG` chỉ thêm. Phòng thuộc module `release` (QD-78), dù nối nhiều với người dùng. `PUSH_DEVICE` làm ở đợt 3 (QD-100).
 
 ## Máy chủ lưu đơn
 
@@ -142,7 +142,7 @@ erDiagram
   }
   INVOICE_IMAGE {
     string hash "để báo nghi trùng"
-    string location "nơi lưu chờ MT-2"
+    string location "file đã mã hoá trên R2, QD-102"
   }
 ```
 

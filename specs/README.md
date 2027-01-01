@@ -4,7 +4,7 @@ Thư mục này là bản gốc của yêu cầu, use case, entity và tiêu ch�
 
 Tài liệu này mô tả yêu cầu của nền tảng Super App và AI Agent kiểm duyệt mini-app: ai làm được gì, một phiên bản mini-app đi qua những trạng thái nào, và kiểm từng yêu cầu ra sao. Đây là căn cứ chung để thống nhất phạm vi, nhóm phát triển thiết kế và người kiểm thử viết test case.
 
-Bản 0.3 có 164 yêu cầu chức năng, 20 yêu cầu phi chức năng, 17 use case và 230 tiêu chí nghiệm thu. Bản này lấy SRS v0.2 phần A làm gốc. Các phương án nhóm đã chọn nằm ở mục 5.2.
+Bản 0.3 có 164 yêu cầu chức năng, 20 yêu cầu phi chức năng, 17 use case và 230 tiêu chí nghiệm thu. Sau khi chuyển vào repo, QD-102 thêm AC-16.14, tổng là 231 tiêu chí. Bản này lấy SRS v0.2 phần A làm gốc. Các phương án nhóm đã chọn nằm ở mục 5.2.
 
 Năm quyết định lớn:
 

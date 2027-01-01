@@ -67,6 +67,4 @@ Có một phiên bản mới ở "Đang kiểm tra" và một việc trong hàng
 | AC-04.13 | X thuộc đội Alpha. Bình thuộc đội Alpha, Nga thuộc đội Beta, Dung là quản trị viên | Bình tạo khoá rồi mở lại trang, Nga đổi khoá của X, Dung thu hồi khoá | Khoá chỉ hiện một lần. Nga bị từ chối. Dung thu hồi được. Nhật ký có dòng của Bình và Dung | FR-3.29 |
 | AC-04.14 | X đã đăng ký | Thành viên đội sở hữu gọi API đổi tên của X | Bị từ chối, tên không đổi | FR-3.2 |
 
-> [MÂU THUẪN: MT-1. SRS coi Cloudflare R2 là kho gói đã chốt. QD-63 và QD-69 còn chờ mentor trả lời CH-04, nhánh kia là thư mục trên ổ đĩa máy chủ.]
-
 > [MÂU THUẪN: MT-6. SRS coi như đã có câu trả lời về đổi tên mini-app (FR-3.2), người làm app con, và số kế toán, quản lý cấp trên. Sổ quyết định còn để mở CH-01, CH-02, CH-03.]

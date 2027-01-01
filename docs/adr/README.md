@@ -26,7 +26,7 @@ Xem lại ADR-1 khi một module cần chạy trên nhiều máy hơn hẳn ph�
 
 Sổ quyết định đã đi trước bảng này ở ba dòng:
 
-> [MÂU THUẪN: MT-9. ADR-8 còn để ngỏ SeaweedFS hay R2. QD-63 và QD-69 đã bỏ SeaweedFS.]
+> [MÂU THUẪN: MT-9. ADR-8 còn để ngỏ SeaweedFS hay R2. QD-63 và QD-101 đã chọn R2.]
 
 > [MÂU THUẪN: MT-14. Kiến trúc v0.2 (ADR-7, mục 10.1) để Keycloak chờ M2 và bỏ container này nếu công ty có SSO. QD-75 đã chốt giữ Keycloak ở cả hai nhánh.]
 

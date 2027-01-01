@@ -68,6 +68,4 @@ FR-3.27 chưa có việc trong sheet.
 | FR-3.28 | Nếu một phiên bản không có báo cáo với phần quét tĩnh đầy đủ, thì hệ thống phải từ chối phát hành phiên bản đó. | Có hiệu lực từ khi pipeline chạy ở đợt 2. Phiên bản duyệt tay ở đợt 1 chỉ dùng để thử, phải nộp lại phiên bản mới qua pipeline.<br>AC-07.11 | Rà ngoại lệ |
 | FR-3.29 | Thành viên đội sở hữu phải tạo, đổi và thu hồi được khoá gửi thông báo của mini-app trên CMS. Quản trị viên thu hồi được khoá của mọi mini-app. | Khoá chỉ hiện một lần lúc tạo, máy chủ chỉ lưu mã băm. Đổi khoá thì khoá cũ hết hiệu lực ngay. Mọi thao tác ghi vào nhật ký.<br>AC-03.27, AC-04.13 | Tham khảo sản phẩm thật: WeChat |
 
-> [MÂU THUẪN: MT-1. SRS coi Cloudflare R2 là kho gói đã chốt. QD-63 và QD-69 còn chờ mentor trả lời CH-04, nhánh kia là thư mục trên ổ đĩa máy chủ.]
-
 > [MÂU THUẪN: MT-6. SRS coi như đã có câu trả lời về đổi tên mini-app (FR-3.2), người làm app con, và số kế toán, quản lý cấp trên. Sổ quyết định còn để mở CH-01, CH-02, CH-03.]

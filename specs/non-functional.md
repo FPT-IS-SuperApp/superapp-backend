@@ -26,8 +26,6 @@ Việc trong sheet: KT-01 đến KT-05, BE-07, BG-01 đến BG-03.
 | SEC-7 | CI quét mã ở mỗi pull request. Lỗi mức cao chặn gộp code. |
 | SEC-8 | App, API và CMS qua pentest. Có báo cáo, lỗi mức cao đã sửa và kiểm tra lại. |
 
-> [MÂU THUẪN: MT-11. SRS thu hồi khoá ký bị lộ bằng lệnh gửi tới app (FR-1.27, SEC-3, RR-20). QD-72 chỉ bỏ khoá cũ khi ra bản app mới, và chấp nhận app chưa cập nhật còn tin khoá đã lộ.]
-
 ## Availability & Reliability
 
 | Mã | Yêu cầu |
@@ -54,8 +52,6 @@ Việc trong sheet: KT-01 đến KT-05, BE-07, BG-01 đến BG-03.
 | UX-2 | App và CMS dùng tiếng Việt. CMS chạy trên Chrome và Edge bản hiện hành. Đi hết các use case trên hai trình duyệt. |
 | DOC-1 | Nhóm giao video hướng dẫn cho người dùng, đội phát triển và người duyệt. Một người chưa dùng hệ thống xem video và làm được việc chính của vai trò đó. |
 | DOC-2 | Nhóm giao video demo quay trên sản phẩm thật. Video đi hết luồng tải gói, duyệt, phát hành và sử dụng. |
-
-> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định. Riêng việc giữ Keycloak đã chốt ở QD-75, M2 chỉ còn hỏi có nối SSO công ty không.]
 
 ## Compliance & Governance
 

@@ -72,8 +72,6 @@ sequenceDiagram
 
 UC-04 và UC-05, chuyển trạng thái CT-01 đến CT-04. Scanner không có mạng và không giữ bí mật (QD-61). AI hỏng thì vẫn sang "Chờ duyệt", báo cáo ghi "chưa kiểm được".
 
-> [MÂU THUẪN: MT-1. SRS coi Cloudflare R2 là kho gói đã chốt. QD-63 và QD-69 còn chờ mentor trả lời CH-04, nên hình chỉ ghi "Kho gói".]
-
 ## Duyệt và phát hành
 
 ```mermaid
@@ -240,8 +238,4 @@ sequenceDiagram
 
 UC-16 và UC-17. Mini-app không bao giờ cầm token của app chủ (QD-62). Máy chủ lưu đơn hỏi lại ở mỗi lần xử lý (QD-78). Gửi lại cùng mã gửi không tạo đơn thứ hai (FR-9.8).
 
-Hình chưa vẽ thông báo và ảnh hoá đơn:
-
-> [MÂU THUẪN: MT-3. SRS gửi thông báo từ máy chủ qua Firebase. QD-19 chỉ cho hiện thông báo trên máy.]
-
-> [MÂU THUẪN: MT-2. SRS lưu ảnh hoá đơn trên Cloudflare R2. QD-98 (đề xuất) giữ ảnh trên máy chủ lưu đơn.]
+Hình chưa vẽ thông báo (QD-100, đợt 3) và ảnh hoá đơn (QD-102).

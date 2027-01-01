@@ -66,7 +66,6 @@ Có đúng một đơn ở "chờ quản lý", gắn với người gửi và ph
 | AC-16.11 | API phòng và nhóm của nền tảng đang hỏng | An gửi đơn, Hoa duyệt một đơn cũ | Cả hai bị từ chối và được báo thử lại. Trạng thái đơn cũ không đổi | FR-9.19 |
 | AC-16.12 | Đơn của An có ảnh hoá đơn. Bình không được xem đơn này | Bình mở địa chỉ ảnh, lần một khi chưa đăng nhập, lần hai bằng tài khoản của mình. Hoa mở ảnh trong đơn | Bình bị từ chối cả hai lần. Hoa xem được | FR-9.23 |
 | AC-16.13 | Kho ảnh đang hỏng | An gửi đơn có ảnh | Không có đơn nào được tạo. An thấy lỗi, nội dung đã nhập còn nguyên | FR-9.23 |
-
-> [MÂU THUẪN: MT-2. SRS lưu ảnh hoá đơn trên Cloudflare R2. QD-98 (đề xuất) giữ ảnh trên máy chủ lưu đơn, không đưa lên dịch vụ nước ngoài.]
+| AC-16.14 | Đơn của An có ảnh hoá đơn đã lưu | Người giữ tài khoản R2 tải thẳng file ảnh từ kho về máy. Hoa mở ảnh trong đơn | File tải về không mở được thành ảnh. Hoa xem được ảnh | FR-9.23 |
 
 > [MÂU THUẪN: MT-15. SRS mục 5.1 xếp duyệt đơn và xác nhận chi vào đợt 1. RR-18 của chính SRS xếp thông báo từ máy chủ vào đợt 3, trong khi AC-17.1, AC-17.9, AC-17.10, AC-18.1, AC-18.5, AC-18.6 và bước 4 của UC-16 đòi có thông báo.]

@@ -89,5 +89,3 @@ Mỗi lần chạy được gói có đúng một lượt mở. Bản đã thu h
 | AC-02.27 | Hai lần thử: X chạy vòng lặp không dừng, và tiến trình WebView của X bị tắt | Người dùng bấm vào X, chờ 10 giây | X bị đóng, app chủ vẫn dùng được, có nút thử lại và X không tự mở lại. Mỗi lần có đúng một lỗi được ghi | FR-1.24 |
 | AC-02.28 | Máy có gói X 1.0, X 1.1 vừa phát hành. Lần một mạng ngắt giữa chừng, lần hai tải xong | Người dùng mở X | Lần một gói 1.0 còn trên máy và không chạy. Lần hai X chạy 1.1, gói 1.0 không còn trên máy | FR-1.26 |
 | AC-02.29 | X đang mở bằng gói ký bằng khoá A. Khoá A bị lộ, nhóm đã ký lại X bằng khoá dự phòng | Máy chủ gửi một lệnh thu hồi khoá A ký sai, rồi một lệnh ký bằng khoá dự phòng | Lệnh đầu bị bỏ qua. Sau lệnh thứ hai, trong 65 giây X bị đóng và gói cũ bị xoá. Mở lại thì X chạy gói đã ký lại. Gói khác ký bằng khoá A bị từ chối | FR-1.27 |
-
-> [MÂU THUẪN: MT-11. SRS thu hồi khoá ký bị lộ bằng lệnh gửi tới app (FR-1.27, SEC-3, RR-20). QD-72 chỉ bỏ khoá cũ khi ra bản app mới, và chấp nhận app chưa cập nhật còn tin khoá đã lộ.]

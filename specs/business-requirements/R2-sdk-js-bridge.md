@@ -69,8 +69,4 @@ FR-2.24 chưa có việc trong sheet.
 | FR-2.27 | Khi máy chủ của một mini-app gọi API gửi thông báo, hệ thống phải kiểm khoá gửi thông báo riêng của mini-app đó. Nếu khoá sai, đã thu hồi hoặc của mini-app khác, thì từ chối. | Khoá chỉ nằm ở máy chủ của mini-app, không nằm trong gói.<br>AC-03.27 | Tham khảo sản phẩm thật: WeChat |
 | FR-2.28 | Nếu tài khoản người nhận bị khoá, hoặc mini-app không còn phiên bản đang phát hành, thì hệ thống phải không gửi thông báo và trả mã lỗi chung ở FR-2.24. | Có hiệu lực ngay khi gỡ hoặc thu hồi. Với tài khoản bị khoá thì tính từ lúc nền tảng biết.<br>AC-03.28, AC-17.11 | Tham khảo sản phẩm thật: Microsoft Teams |
 
-> [MÂU THUẪN: MT-3. SRS gửi thông báo từ máy chủ qua Firebase. QD-19 chỉ cho hiện thông báo trên máy. SRS mục 6.7 nói nhóm đã đổi QD-19, sổ chưa ghi.]
-
-> [MÂU THUẪN: MT-13. FR-2.7 đòi hai mini-app mẫu là Hoàn ứng chi phí và Nghỉ phép. QD-79 để Nghỉ phép sau 31/03/2027, CH-07 chưa chọn mini-app thay thế.]
-
 > [MÂU THUẪN: MT-17. QD-64 (đã chốt) để mini-app mẫu ở repo thứ tư. Change demo-local của superapp-web đặt mini-app hoàn ứng ở miniapps/reimbursement trong superapp-web.]

@@ -29,22 +29,18 @@ flowchart TD
   app --> api["API (FastAPI): catalog, release, review, usage"]
   cms["CMS (React)"] --> api
   api --> db[("PostgreSQL: dữ liệu chính<br>và hàng đợi việc cần kiểm")]
-  api -->|"lưu, lấy gói"| store["Kho gói, chưa chốt"]
+  api -->|"lưu, lấy gói"| store["Kho gói (Cloudflare R2)"]
   worker["Worker (Python)"] -->|"lấy việc, ghi báo cáo"| db
   worker -->|"đọc gói"| store
   worker --> llm["LLM bên ngoài hoặc nội bộ"]
   worker <-->|"thư mục chung, không qua mạng"| scanner["Scanner: giải nén, quét tĩnh,<br>không có mạng, không giữ mật khẩu nào"]
   classDef ours fill:#e6f5e9,stroke:#222,color:#111
-  classDef open fill:#fff3c4,stroke:#222,color:#111
   class app,kc,api,cms,db,worker,scanner ours
-  class store open
 ```
 
-Mũi tên nghĩa là "gọi tới". Ô xanh là phần nhóm viết hoặc tự dựng, ô vàng là phần chưa chốt. Không phần nào chạy mã trong gói. CMS cũng đăng nhập qua Keycloak.
+Mũi tên nghĩa là "gọi tới". Ô xanh là phần nhóm viết hoặc tự dựng. Máy local dùng thư mục trên ổ đĩa thay cho R2 (QD-94). Không phần nào chạy mã trong gói. CMS cũng đăng nhập qua Keycloak.
 
 Hình này theo kiến trúc v0.2 mục 2, chưa có máy chủ lưu đơn (QD-78). Repo này hiện mới có API, worker và PostgreSQL.
-
-> [MÂU THUẪN: MT-9. Kiến trúc v0.2 mục 9.2 đề xuất SeaweedFS. QD-63 và QD-69 đã bỏ SeaweedFS. Hình trên chỉ ghi "chưa chốt".]
 
 ## Chiều gọi giữa các module backend
 

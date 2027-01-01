@@ -82,5 +82,3 @@ Máy chủ có bản ghi: ai, mini-app, quyền, lý do đã hiện, phiên bả
 | AC-03.26 | An có một thông báo của X. Ba lần thử: An đang đăng nhập, An đã đăng xuất, X đã bị gỡ phát hành | An bấm thông báo | Lần một mở X. Lần hai đăng nhập xong mới mở X. Lần ba không mở và báo tạm ngừng | FR-2.26 |
 | AC-03.27 | Bốn lần thử: khoá đúng của X, khoá sai, khoá cũ đã đổi, khoá của Y | Máy chủ gọi API gửi thông báo cho X | Chỉ lần đầu được nhận | FR-2.27, FR-3.29 |
 | AC-03.28 | An đã đồng ý nhận thông báo của X. Ba lần thử: tài khoản của An bị khoá, X bị gỡ phát hành, X bị thu hồi | Máy chủ của X gửi thông báo cho An | An không nhận thông báo nào. Máy chủ của X nhận cùng một mã lỗi | FR-2.28 |
-
-> [MÂU THUẪN: MT-3. SRS gửi thông báo từ máy chủ qua Firebase. QD-19 chỉ cho hiện thông báo trên máy. SRS mục 6.7 nói nhóm đã đổi QD-19, sổ chưa ghi.]

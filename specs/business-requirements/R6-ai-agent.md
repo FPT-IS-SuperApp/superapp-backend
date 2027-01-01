@@ -44,5 +44,3 @@ Công cụ quét theo luật không hiểu ý của đoạn mã, nên có lỗi 
 | FR-6.7 | Báo cáo lưu tên model và phiên bản câu lệnh đã dùng. | Từ một báo cáo cũ, biết được model và câu lệnh nào đã tạo ra nó.<br>AC-05.14 | Đề xuất |
 | FR-6.8 | Pipeline phải giữ nguyên kết quả quét tĩnh trong báo cáo, AI không xoá và không sửa được. | AC-05.13 | QD-40 |
 | FR-6.9 | Khi ghi một phát hiện, pipeline phải gán đúng một mã loại trong bảng ở mục 6.3. Phát hiện của AI không khớp loại nào thì nhận mã other. | AC-05.23 | QD-86 |
-
-> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định. Riêng việc giữ Keycloak đã chốt ở QD-75, M2 chỉ còn hỏi có nối SSO công ty không.]

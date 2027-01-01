@@ -34,5 +34,3 @@ Chép từ SRS v0.3 mục 6.4. Bản tạm, phần B viết lại kèm mục đ�
 - Đơn đã đổi trạng thái thì thao tác tới sau bị từ chối: FR-9.9.
 - Người duyệt theo phòng lúc gửi: FR-9.10.
 - Không hỏi được nền tảng thì từ chối, không đoán: FR-9.19.
-
-> [MÂU THUẪN: MT-2. SRS lưu ảnh hoá đơn trên Cloudflare R2. QD-98 (đề xuất) giữ ảnh trên máy chủ lưu đơn, không đưa lên dịch vụ nước ngoài.]

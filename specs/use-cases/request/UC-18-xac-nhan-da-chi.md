@@ -54,6 +54,4 @@ repos: [backend, web]
 | AC-18.5 | Thu và Vy đã đồng ý nhận thông báo | Hoa duyệt đơn hoàn ứng của An | Thu và Vy mỗi người nhận đúng một thông báo | FR-9.14 |
 | AC-18.6 | Thu vừa bấm nhầm "đã chi" cho đơn của An | Thu mở lại đơn, rồi Vy mở lại không ghi lý do, rồi Vy mở lại có lý do | Hai lần đầu bị từ chối. Lần ba đơn về "chờ kế toán", An nhận một thông báo, lịch sử còn lần xác nhận của Thu | FR-9.17 |
 
-> [MÂU THUẪN: MT-4. SRS xếp cả gửi, duyệt và xác nhận chi vào đợt 1. QD-79 chỉ làm gửi và theo dõi đơn trước 31/03/2027.]
-
 > [MÂU THUẪN: MT-15. SRS mục 5.1 xếp duyệt đơn và xác nhận chi vào đợt 1. RR-18 của chính SRS xếp thông báo từ máy chủ vào đợt 3, trong khi AC-17.1, AC-17.9, AC-17.10, AC-18.1, AC-18.5, AC-18.6 và bước 4 của UC-16 đòi có thông báo.]

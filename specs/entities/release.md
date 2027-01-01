@@ -32,5 +32,3 @@ Chép từ SRS v0.3 mục 6.4. Bản tạm, phần B viết lại kèm mục đ�
 - Thứ tự xét khi app hỏi trạng thái: QD-45.
 - Không xoá nhóm đang được cấp: FR-3.18.
 - Không vai trò nào xem được lựa chọn quyền của người khác: QD-88.
-
-> [MÂU THUẪN: MT-3. SRS gửi thông báo từ máy chủ qua Firebase. QD-19 chỉ cho hiện thông báo trên máy. SRS mục 6.7 nói nhóm đã đổi QD-19, sổ chưa ghi.]

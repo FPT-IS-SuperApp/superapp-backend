@@ -59,5 +59,3 @@ Có bảng kết quả của ba cách, cấu hình đã dùng và kết luận �
 | AC-10.8 | Như AC-10.4, nhưng mỗi lần tìm đúng 14 lỗi và đưa ra 18, 23, 30 cảnh báo | Tính kết quả | Tổng 42/60 = 70%. Cảnh báo đúng 42/71 = 59,2%. Kết luận: không đạt | FR-8.7 |
 | AC-10.9 | AI báo ba phát hiện ngoài đáp án: một lỗi thật mang mã other gán lại được thành hardcoded_secret, một lỗi thật không gán được, một user_data_sent | Tính kết quả | Lỗi thứ nhất vào đáp án và tính đúng. Hai phát hiện sau không tính là đúng, cũng không tính là báo nhầm | FR-8.5 |
 | AC-10.10 | Kết quả đo có 6 gói sạch | Mở bảng kết quả | Có dòng riêng ghi số báo nhầm trên các gói sạch, cho cả ba cách | FR-8.3 |
-
-> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định. Riêng việc giữ Keycloak đã chốt ở QD-75, M2 chỉ còn hỏi có nối SSO công ty không.]

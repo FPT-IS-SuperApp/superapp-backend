@@ -140,6 +140,6 @@ Một AC có thể cần cả hai repo mới đạt. Mỗi repo chỉ viết ph�
 
 ## Gặp chỗ chưa chốt
 
-- Dòng `[MÂU THUẪN: MT-n]`, câu hỏi M1 đến M5, CH-01 đến CH-08: hỏi người ghi ở cột "Ai chốt" hoặc "Ai trả lời" trong [decisions.md](decisions.md). Không tự chọn một bên.
+- Dòng `[MÂU THUẪN: MT-n]`, câu hỏi CH-nn: hỏi người ghi ở cột "Ai chốt" hoặc "Ai trả lời" trong [decisions.md](decisions.md). Không tự chọn một bên.
 - Phải làm tiếp trong lúc chờ: ghi giả định vào `proposal.md`, chọn cách dễ đổi lại nhất.
 - Có câu trả lời thì thêm hoặc sửa dòng QD. Quyết định về kiến trúc thì viết thêm ADR từ [mẫu ADR](_templates/adr.md).

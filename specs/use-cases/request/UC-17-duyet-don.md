@@ -63,6 +63,4 @@ repos: [backend, web]
 | AC-17.10 | An gửi đơn hôm thứ Hai. Hoa chưa xử lý | Tới thứ Sáu cùng tuần | Hoa được nhắc đúng một lần. Lan và Minh nhận thông báo, thấy đơn và duyệt được | FR-9.15 |
 | AC-17.11 | Đơn của An đang "chờ quản lý" | Tài khoản của An bị khoá, rồi Hoa duyệt | Đơn sang "chờ kế toán", An không nhận thông báo | FR-9.22, FR-2.28 |
 
-> [MÂU THUẪN: MT-4. SRS xếp cả gửi, duyệt và xác nhận chi vào đợt 1. QD-79 chỉ làm gửi và theo dõi đơn trước 31/03/2027.]
-
 > [MÂU THUẪN: MT-15. SRS mục 5.1 xếp duyệt đơn và xác nhận chi vào đợt 1. RR-18 của chính SRS xếp thông báo từ máy chủ vào đợt 3, trong khi AC-17.1, AC-17.9, AC-17.10, AC-18.1, AC-18.5, AC-18.6 và bước 4 của UC-16 đòi có thông báo.]

@@ -62,13 +62,7 @@ Cả R9 chưa có việc trong sheet.
 | FR-9.20 | Nếu ngày bắt đầu nghỉ đã qua không quá 7 ngày, thì máy chủ lưu đơn phải nhận đơn và ghi "nộp sau" cho người duyệt. Quá 7 ngày thì từ chối. | Dành cho trường hợp ốm hoặc việc gấp. 7 ngày là con số đề xuất.<br>AC-19.6 | Tham khảo sản phẩm thật: Vacation Tracker, HR Partner |
 | FR-9.21 | Nếu số tiền vượt mức tối đa ghi trong cấu hình, thì hệ thống phải cảnh báo người gửi và người duyệt, nhưng vẫn nhận đơn. | Mức tối đa do công ty đặt. Hệ thống chỉ nhận VND.<br>AC-16.10 | Tham khảo sản phẩm thật: Zoho Expense |
 | FR-9.22 | Nếu tài khoản người gửi bị khoá khi đơn còn chờ, thì người duyệt và kế toán vẫn phải xử lý được đơn như bình thường. | Hệ thống không gửi thông báo cho người gửi nữa (FR-2.28).<br>AC-17.11 | Tham khảo sản phẩm thật: SAP Concur |
-| FR-9.23 | Máy chủ lưu đơn phải lưu ảnh hoá đơn trong một kho riêng tư trên Cloudflare R2, tách khỏi kho gói, và kiểm quyền mỗi lần xem ảnh. | Không có link công khai. Không lưu được ảnh thì không tạo đơn, báo lỗi và cho gửi lại.<br>AC-16.12, AC-16.13 | Nhóm chốt 01/01/2027 |
-
-> [MÂU THUẪN: MT-2. SRS lưu ảnh hoá đơn trên Cloudflare R2. QD-98 (đề xuất) giữ ảnh trên máy chủ lưu đơn, không đưa lên dịch vụ nước ngoài.]
-
-> [MÂU THUẪN: MT-3. SRS gửi thông báo từ máy chủ qua Firebase. QD-19 chỉ cho hiện thông báo trên máy. SRS mục 6.7 nói nhóm đã đổi QD-19, sổ chưa ghi.]
-
-> [MÂU THUẪN: MT-4. SRS xếp cả gửi, duyệt và xác nhận chi vào đợt 1. QD-79 chỉ làm gửi và theo dõi đơn trước 31/03/2027.]
+| FR-9.23 | Máy chủ lưu đơn phải mã hoá ảnh hoá đơn rồi mới lưu vào một kho riêng tư trên Cloudflare R2, tách khỏi kho gói, và kiểm quyền mỗi lần xem ảnh. | Khoá mã hoá chỉ nằm trên máy chủ lưu đơn. Không có link công khai. Không lưu được ảnh thì không tạo đơn, báo lỗi và cho gửi lại.<br>AC-16.12, AC-16.13, AC-16.14 | Nhóm chốt 01/01/2027, QD-102 |
 
 > [MÂU THUẪN: MT-6. SRS coi như đã có câu trả lời về đổi tên mini-app (FR-3.2), người làm app con, và số kế toán, quản lý cấp trên. Sổ quyết định còn để mở CH-01, CH-02, CH-03.]
 

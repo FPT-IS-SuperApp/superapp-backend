@@ -8,8 +8,6 @@
 - Công nghệ mini-app: Mini-app là file .zip chứa HTML, CSS và JavaScript, để các đội làm việc độc lập và ra bản mới mà không phải sửa app chủ.
 - Chia đợt: Đợt 1 chưa có pipeline nên phiên bản được duyệt tay và chỉ dùng để thử. Từ đợt 2, phiên bản không có báo cáo quét tĩnh đầy đủ thì không duyệt và không phát hành được (FR-7.10, FR-3.28). Gói duyệt tay ký bằng khoá thử, app bản thật không mở được (QD-94). Trong ba mini-app, nhóm làm luồng hoàn ứng trước: gửi đơn, quản lý duyệt, kế toán xác nhận đã chi đều ở đợt 1. Nghỉ phép làm sau.
 
-> [MÂU THUẪN: MT-4. SRS xếp cả gửi, duyệt và xác nhận chi vào đợt 1. QD-79 chỉ làm gửi và theo dõi đơn trước 31/03/2027.]
-
 ## Giả định và phụ thuộc
 
 Tài liệu viết theo các phương án sau. Đổi phương án nào thì sửa phần ghi ở cột cuối.
@@ -21,20 +19,12 @@ Tài liệu viết theo các phương án sau. Đổi phương án nào thì s�
 | LLM | Gọi LLM bên ngoài, đã che bí mật trước khi gửi. Đổi sang LLM nội bộ bằng cấu hình. | UC-05, FR-6.1, FR-6.6 |
 | Bộ mini-app cài sẵn lỗi | Nhóm tự tạo: Linh viết 16 gói, Lạc viết 8 gói giữ riêng, Kiệt kiểm chéo (QD-32). | UC-10, FR-8.1 |
 | Hạn hoàn thành | 30/04/2027. | Mục 5.1 |
-| Kho gói và ảnh hoá đơn | Được dùng Cloudflare R2, chia hai kho riêng. | FR-3.26, FR-9.23 |
+| Kho gói và ảnh hoá đơn | Được dùng Cloudflare R2, chia hai kho riêng (QD-101). Ảnh hoá đơn mã hoá trước khi lưu (QD-102). | FR-3.26, FR-9.23 |
 | Gửi thông báo | Firebase Cloud Messaging. | FR-2.24 |
 | Đổi tên, mô tả, biểu tượng mini-app | Không cho đổi sau khi đăng ký, để không giả làm dịch vụ khác. | FR-3.2 |
 | Ba mini-app và máy chủ lưu đơn | Nhóm tự làm. | FR-9 |
 | Máy chủ demo | Chạy trên máy của nhóm (QD-73). | Mục 5.1 |
 | Kế toán và quản lý cấp trên | Mỗi nhóm có ít nhất hai người, để không ai tự xử lý đơn của mình. | FR-9.6, FR-3.27 |
-
-> [MÂU THUẪN: MT-1. SRS coi Cloudflare R2 là kho gói đã chốt. QD-63 và QD-69 còn chờ mentor trả lời CH-04, nhánh kia là thư mục trên ổ đĩa máy chủ.]
-
-> [MÂU THUẪN: MT-2. SRS lưu ảnh hoá đơn trên Cloudflare R2. QD-98 (đề xuất) giữ ảnh trên máy chủ lưu đơn, không đưa lên dịch vụ nước ngoài.]
-
-> [MÂU THUẪN: MT-3. SRS gửi thông báo từ máy chủ qua Firebase. QD-19 chỉ cho hiện thông báo trên máy. SRS mục 6.7 nói nhóm đã đổi QD-19, sổ chưa ghi.]
-
-> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định. Riêng việc giữ Keycloak đã chốt ở QD-75, M2 chỉ còn hỏi có nối SSO công ty không.]
 
 > [MÂU THUẪN: MT-6. SRS coi như đã có câu trả lời về đổi tên mini-app (FR-3.2), người làm app con, và số kế toán, quản lý cấp trên. Sổ quyết định còn để mở CH-01, CH-02, CH-03.]
 
@@ -46,7 +36,7 @@ Các con số chưa đo nên vẫn là giả định: 60 giây và 5 phút, gi�
 
 ## Pháp lý
 
-- Dữ liệu cá nhân: Cách hỏi và rút đồng ý ở UC-03, UC-12 viết theo Luật 91/2025/QH15, Điều 9. Nhóm chưa đọc được Nghị định 356/2025. Hệ thống còn lưu đơn nghỉ phép và ảnh hoá đơn, phần B phải định mục đích, người xem và thời hạn giữ.
+- Dữ liệu cá nhân: Cách hỏi và rút đồng ý ở UC-03, UC-12 viết theo Luật 91/2025/QH15, Điều 9. Nhóm chưa đọc được Nghị định 356/2025. Hệ thống còn lưu đơn nghỉ phép và ảnh hoá đơn, phần B phải định mục đích, người xem và thời hạn giữ. Ảnh hoá đơn đã mã hoá vẫn là dữ liệu cá nhân, nên demo chỉ dùng ảnh giả (QD-102).
 - Dữ liệu gửi cho LLM: Đọc điều khoản về dữ liệu gửi đi trước khi chọn model.
 - Kho ứng dụng: Chỉ làm Android. Sau này làm iOS thì đối chiếu từng hàm SDK với quy định 4.7 của Apple.
 
@@ -66,7 +56,7 @@ Bảng này là nơi duy nhất giữ rủi ro. RR-11 chỉ có trong sổ quy�
 | RR-08 | Người làm AI cũng viết mẫu, AI giỏi đúng loại lỗi họ nghĩ ra. | QD-31 | Phần giữ riêng do người ngoài nhóm làm AI viết (QD-32). |
 | RR-09 | 20 lỗi giữ riêng là ít, mỗi lỗi bằng 5 điểm phần trăm. | QD-33 | Báo cáo ghi số lỗi thật cạnh tỷ lệ, đo ít nhất ba lần (FR-8.4). |
 | RR-10 | Số liệu tải chỉ đúng với quy mô demo. | QD-35 | Ghi rõ điều kiện đo cạnh mỗi ngưỡng. |
-| RR-11 | Mentor trả lời M1 đến M5 muộn, SRS không kịp duyệt ngày 13/01/2027. | QD-36 | Hỏi trong buổi 31/12/2026, nhắc lại ở buổi 06/01/2027. |
+| RR-11 | Mentor trả lời M1 đến M5 muộn, SRS không kịp duyệt ngày 13/01/2027. | QD-36 | Không còn: năm câu đã dùng phương án ở SRS mục 5.2 (QD-99). Còn chờ ai trả phí LLM (CH-09) và ngày bảo vệ (CH-10). |
 | RR-12 | API ngừng quá 5 phút thì mọi mini-app đang mở đều bị đóng. | QD-08 | Tách rõ thông báo "mất kết nối" với "bị thu hồi". Đặt ngưỡng sẵn sàng của API ở phần B. |
 | RR-13 | Tắt quyền không lấy lại được dữ liệu mini-app đã nhận trước đó. | QD-26 | Trang quyền ghi rõ điều này. Người duyệt xem domain nhận dữ liệu. |
 | RR-14 | Câu lệnh giấu trong mã vẫn có thể đánh lừa AI. | QD-40 | Kết quả quét tĩnh không qua AI. Người duyệt quyết định cuối. |
@@ -76,20 +66,4 @@ Bảng này là nơi duy nhất giữ rủi ro. RR-11 chỉ có trong sổ quy�
 | RR-18 | Ba mini-app, máy chủ lưu đơn và thông báo từ máy chủ chưa có việc trong kế hoạch nên có thể trễ hạn. | FR-9, FR-2.24 | Đợt 1 chỉ làm luồng hoàn ứng. Nghỉ phép và thông báo từ máy chủ xếp vào đợt 3. |
 | RR-19 | Chặn kết nối trong WebView có thể không bắt được mọi đường ra mạng. | FR-1.23 | Dựng thử sớm với chuyển hướng, WebSocket và WebRTC. Pipeline báo mã dùng WebRTC (FR-5.18). |
 | RR-20 | Chiếm được API thì ký được gói độc. | SEC-3 | Thu hồi khoá đang dùng (FR-1.27). Khoá dự phòng không để trên máy chủ API. |
-| RR-21 | Một người giữ cả tài khoản R2 và khoá dự phòng. | SEC-3 | Giao tài khoản R2 và khoá dự phòng cho hai người khác nhau. |
-
-Sổ quyết định ghi năm dòng khác với SRS. Giữ nguyên cả hai bản cho tới khi có người chốt:
-
-| Mã | Rủi ro | Đến từ | Cách giảm |
-|---|---|---|---|
-| RR-07 | Nhóm người dùng tạo tay nên lệch với nhân sự thật. | QD-18 | Khoá tài khoản ở hệ thống đăng nhập là mất quyền vào app. `[CHỜ M2]` |
-| RR-18 | Ba mini-app và máy chủ lưu đơn chưa có việc trong kế hoạch nên có thể trễ hạn. | FR-9 | Chép từ SRS v0.3: xếp phần lớn vào đợt 3. |
-| RR-19 | Chặn kết nối trong WebView có thể không bắt được mọi đường ra mạng. | FR-1.23 | Chép từ SRS v0.3: dựng thử sớm với chuyển hướng, WebSocket và WebRTC. |
-| RR-20 | Kẻ tấn công chiếm được API thì ký được gói độc. | QD-72 | Khoá dự phòng cất ngoài máy chủ. Chữ ký chỉ chặn gói bị sửa ở R2 và trên đường tải. |
-| RR-21 | Phúc vừa đứng tên tài khoản R2 vừa giữ khoá ký dự phòng. Một người có cả hai thì tự thay được gói và ký lại. | QD-70, QD-72 | Bucket lock giữ gói cũ, tài khoản có người quản trị thứ hai. Phần còn lại phải chấp nhận. |
-
-> [MÂU THUẪN: MT-16. Cách giảm RR-07, RR-18, RR-19, RR-20 ở SRS và ở sổ quyết định ghi khác nhau.]
-
-> [MÂU THUẪN: MT-7. RR-21 trong SRS giao tài khoản R2 và khoá dự phòng cho hai người khác nhau. QD-70 và QD-72 để Phúc giữ cả hai.]
-
-> [MÂU THUẪN: MT-11. SRS thu hồi khoá ký bị lộ bằng lệnh gửi tới app (FR-1.27, SEC-3, RR-20). QD-72 chỉ bỏ khoá cũ khi ra bản app mới, và chấp nhận app chưa cập nhật còn tin khoá đã lộ.]
+| RR-21 | Một người giữ cả tài khoản R2 và khoá dự phòng. | SEC-3 | Giao tài khoản R2 và khoá dự phòng cho hai người khác nhau: Phúc giữ tài khoản R2, Huy và Kiệt giữ khoá dự phòng (QD-103). |

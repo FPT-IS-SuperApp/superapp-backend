@@ -24,22 +24,14 @@ Hệ thống ngoài:
 
 | Hệ thống | Dùng để | Khi hỏng thì sao |
 |---|---|---|
-| Hệ thống đăng nhập | Xác nhận tài khoản cho app chủ và CMS, theo OpenID Connect | Không đăng nhập mới được. Phiên còn hạn vẫn dùng được. |
+| Hệ thống đăng nhập | Xác nhận tài khoản cho app chủ và CMS, theo OpenID Connect | Không đăng nhập mới được. Phiên còn hạn vẫn dùng được, tối đa 5 phút (QD-96). |
 | LLM | AI Agent đọc mã nguồn | Báo cáo ghi "chưa kiểm được", người duyệt vẫn làm việc được (UC-05, A2). |
 | Kho gói | Lưu file .zip theo phiên bản. Dùng Cloudflare R2. | Không nộp được gói, không tải được gói mới. Mini-app đang mở chạy tiếp. |
 | Firebase Cloud Messaging | Chuyển thông báo tới máy khi app chủ đang đóng | Thông báo không tới. Trạng thái đơn vẫn đổi, người dùng xem được khi mở mini-app. |
-| Kho ảnh hoá đơn | Lưu ảnh hoá đơn trên Cloudflare R2 | Không gửi được đơn có ảnh, không xem được ảnh. Đơn không có ảnh vẫn gửi được. |
+| Kho ảnh hoá đơn | Lưu ảnh hoá đơn đã mã hoá trên Cloudflare R2 (QD-102) | Không gửi được đơn có ảnh, không xem được ảnh. Đơn không có ảnh vẫn gửi được. |
 | Máy chủ lưu đơn | Lưu và xử lý đơn của ba mini-app | Không gửi và không duyệt được đơn. Các mini-app khác không bị ảnh hưởng. |
 
 Pipeline là một tài khoản hệ thống, không phải vai trò. Pipeline ghi được báo cáo và làm CT-02, CT-03, CT-04. Pipeline không phê duyệt và không phát hành được (FR-6.5). Nhóm dự án là người đo độ chính xác của AI Agent (UC-10).
-
-> [MÂU THUẪN: MT-1. SRS coi Cloudflare R2 là kho gói đã chốt. QD-63 và QD-69 còn chờ mentor trả lời CH-04, nhánh kia là thư mục trên ổ đĩa máy chủ.]
-
-> [MÂU THUẪN: MT-2. SRS lưu ảnh hoá đơn trên Cloudflare R2. QD-98 (đề xuất) giữ ảnh trên máy chủ lưu đơn, không đưa lên dịch vụ nước ngoài.]
-
-> [MÂU THUẪN: MT-3. SRS gửi thông báo từ máy chủ qua Firebase. QD-19 chỉ cho hiện thông báo trên máy. SRS mục 6.7 nói nhóm đã đổi QD-19, sổ chưa ghi.]
-
-> [MÂU THUẪN: MT-12. SRS mục 2.2 ghi khi hệ thống đăng nhập hỏng, phiên còn hạn vẫn dùng được. QD-96 (đề xuất) đặt hạn token 5 phút, nên Keycloak hỏng quá 5 phút thì mọi phiên bị ngắt. Hai câu không trái hẳn nhau, nhưng "còn hạn" khi đó chỉ còn 5 phút.]
 
 ## Ma trận quyền
 
