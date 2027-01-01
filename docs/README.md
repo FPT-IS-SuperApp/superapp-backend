@@ -15,6 +15,8 @@
 | Chiến lược kiểm thử | [test](_templates/test-strategy.md) | `docs/test-strategy.md` |
 | Báo cáo review, pentest, hiệu năng, đối chiếu spec | [HTML](audit-report/_template.html) | `docs/audit-report/` |
 
+Mẫu riêng của web (màn hình CMS, hàm SDK) và mobile (tính năng Flutter) nằm ở `docs/README.md` của từng repo.
+
 Chưa có nội dung thật thì không tạo file. Mục nào của mẫu không dùng tới thì xoá, không để trống. Con số chưa có nguồn thì ghi "chưa kiểm".
 
 Không có mẫu PRD và SRS: hai tài liệu đó đã tách thành R, UC, AC và entity.
