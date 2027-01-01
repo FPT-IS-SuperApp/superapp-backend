@@ -75,7 +75,7 @@ graphify update .
 graphify hook install
 ```
 
-Xong khi: `graphify query "Job"` ở backend trả về vài node. `graphify hook install` chỉ ghi vào `.git/` và `.gitattributes`, nên `git status` vẫn sạch.
+Xong khi: `graphify query "Job"` ở backend trả về vài node. `graphify hook install` chỉ ghi vào `.git/` và `.gitattributes`, nên `git status` vẫn sạch. Từ đó mỗi lần commit hoặc đổi nhánh, đồ thị tự cập nhật ở nền, nhật ký nằm ở `.cache/graphify-rebuild.log` trong thư mục người dùng.
 
 Không chạy `graphify install --project`. Lệnh đó ghi thêm file vào repo và làm máy chưa có graphify báo lỗi.
 
