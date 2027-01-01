@@ -6,7 +6,7 @@ Repo này cũng giữ bản gốc nghiệp vụ của cả ba repo ở `specs/`,
 ## Đọc gì khi nào
 
 - Trước khi viết proposal hoặc đổi hành vi: đọc UC liên quan trong `specs/use-cases/`, R trong `specs/business-requirements/`, và luật trong `specs/entities/<context>.md`.
-- Chưa biết story thuộc UC nào: tìm mã story trong frontmatter, `rg "S21\b" specs/use-cases`.
+- Chưa biết story thuộc UC nào: tìm mã story trong frontmatter, `rg "S21\b" specs/use-cases`. Trường `repos` của UC không có repo này thì dừng và báo người giao.
 - Gặp mã QD, CH, RR, hoặc định chọn khác với cách đang làm: tìm trong `docs/decisions.md` và `docs/adr/README.md`.
 - Gặp `[MÂU THUẪN: MT-n]`: hỏi người dùng, không tự chọn một bên. Bảng gom ở cuối `docs/decisions.md`.
 - Đặt tên trong code hoặc trên màn hình: theo `specs/glossary.md`.
@@ -54,15 +54,15 @@ Luật cho code đang có:
 |---|---|---|
 | Hành vi mới hoặc đổi | Có. Nhánh `spec/UC-xx-<tên>`, rồi `feat/UC-xx-<tên>` từ `main` sau khi spec PR đã gộp | `feat(UC-04): ...` |
 | Sửa bug cho đúng spec đang có | Không. Test tái hiện bug, tên test ghi mã AC | `fix(UC-04): ...` |
-| Refactor, công cụ, tài liệu | Không | `refactor: ...`, `chore: ...`, `docs: ...` |
-| Sửa gấp | Code trước, gắn nhãn `needs-spec`, spec PR trong 24 giờ | `fix(UC-04): ...` |
+| Refactor, công cụ, tài liệu, bug kỹ thuật không thuộc UC nào | Không | `refactor: ...`, `chore: ...`, `docs: ...` |
+| Sửa gấp có đổi hành vi | Code trước, gắn nhãn `needs-spec`, spec PR trong 24 giờ | `fix(UC-04): ...` |
 
 - Tạo change bằng `/openspec-propose`, làm bằng `/openspec-apply-change`, xong thì `/openspec-archive-change` (Codex: `$openspec-...`). Tên change viết thường, không dấu: `uc-04-nop-goi-zip`.
 - Tiêu đề spec PR: `spec(UC-04): ...`.
 - Code PR chỉ sửa `tasks.md` và `design.md` trong thư mục change. Cần đổi spec thì dừng, mở spec PR.
 - Mỗi AC có ít nhất một test. AC không có test thì `tasks.md` ghi `Không test AC-04.3: <lý do>`.
 - Nội dung AC chỉ viết đầy đủ ở UC. Nơi khác dẫn mã.
-- Đổi một con số hoặc một luật: tìm cả con số lẫn mã FR trong `specs/`, sửa hết trong một spec PR.
+- Đổi một con số hoặc một luật: tìm cả con số lẫn mã FR trong `specs/`, `docs/`, `openspec/`, sửa hết trong một spec PR. Ví dụ ở `docs/workflow.md`.
 
 ## Test
 

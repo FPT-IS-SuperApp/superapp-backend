@@ -4,7 +4,7 @@
 
 Máy chủ lưu đơn là backend riêng với database riêng, chỉ nhận token danh tính của mini-app (QD-78). Nó không phải một module trong `app/`.
 
-**Câu hỏi mở:** chưa ai chốt máy chủ này nằm ở repo nào. QD-64 và QD-78 không nói. Chốt câu này trước khi viết change đầu tiên cho UC-16. `repos` ở bốn UC trên ghi tạm `[backend, web]`.
+**Câu hỏi mở (CH-08):** chưa ai chốt máy chủ này nằm ở repo nào. QD-64 và QD-78 không nói. Chốt câu này trước khi viết change đầu tiên cho UC-16. `repos` ở bốn UC trên ghi tạm `[backend, web]`.
 
 ## Dữ liệu cần lưu
 

@@ -41,6 +41,6 @@ Giới hạn một gói là 20 MB khi nén, 100 MB sau khi giải nén và 2.000
 
 Luật kiểm gói được dẫn lại ở nhiều nơi. Đổi một luật thì sửa hết các chỗ này trong cùng spec PR:
 
-- Giới hạn 20 MB, 100 MB, 2.000 file: FR-5.2, UC-04 (E2), AC-04.6, AC-05.1, CT-01 ở `entities/catalog.md`, và trang này. QD-35 giữ lý do.
+- Giới hạn 20 MB, 100 MB, 2.000 file: FR-5.2, UC-04 (E2), AC-04.6, AC-05.1, CT-01 ở `entities/catalog.md`, và trang này. Trong `openspec/` con số có thể viết theo byte, ví dụ 20.000.000. QD-35 giữ lý do.
 - Luật đặt mã mini-app: FR-3.2, AC-04.12. QD-68 giữ lý do.
-- Loại file được nhận: FR-5.14, AC-05.18. QD-58 giữ lý do.
+- Loại file được nhận: FR-5.14, AC-05.18, và trang này. QD-58 giữ lý do.

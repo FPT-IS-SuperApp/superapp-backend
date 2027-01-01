@@ -23,6 +23,8 @@ Xong khi: cả sáu lệnh in ra số phiên bản, và Node từ 22.20 trở l�
 Ba repo phải nằm cạnh nhau trong cùng một thư mục, vì web và mobile đọc `../superapp-backend/specs/`.
 
 ```powershell
+git config --global user.name "Tên của bạn"
+git config --global user.email "email dùng trên GitHub"
 gh auth login
 mkdir superapp; cd superapp
 gh repo clone FPT-IS-SuperApp/superapp-backend
@@ -30,14 +32,14 @@ gh repo clone FPT-IS-SuperApp/superapp-web
 gh repo clone FPT-IS-SuperApp/superapp-mobile
 ```
 
-Xong khi: `ls superapp-backend/specs` thấy `README.md`.
+Xong khi: `ls superapp-backend/specs` thấy `README.md`. Clone được nhưng không push được thì xin quản trị viên của org `FPT-IS-SuperApp` cấp quyền ghi.
 
 ## 3. Chạy backend
 
 ```powershell
 cd superapp-backend
 uv sync
-docker compose up -d db
+docker compose up -d --wait db
 uv run pytest
 ```
 
@@ -64,11 +66,12 @@ Vẽ đồ thị quan hệ giữa các file để agent hỏi nhanh. Chọn `cla
 
 ```powershell
 uv tool install graphifyy==0.9.102
+uv tool update-shell
 graphify install --platform claude
 graphify install --platform codex
 ```
 
-Rồi chạy hai lệnh này ở **từng repo**:
+Báo không tìm thấy lệnh `graphify` thì đóng rồi mở lại PowerShell, chạy tiếp từ dòng thứ ba. Rồi chạy hai lệnh này ở **từng repo**:
 
 ```powershell
 graphify update .
@@ -80,6 +83,13 @@ Xong khi: `graphify query "Job"` ở backend trả về vài node. `graphify hoo
 Không chạy `graphify install --project`. Lệnh đó ghi thêm file vào repo và làm máy chưa có graphify báo lỗi.
 
 ## 6. Agent
+
+Cài agent bạn dùng, rồi đăng nhập ở lần mở đầu tiên:
+
+```powershell
+npm install -g @anthropic-ai/claude-code
+npm install -g @openai/codex
+```
 
 Skill và ba vai soát đã nằm sẵn trong repo, không phải cài.
 
@@ -93,6 +103,10 @@ Skill và ba vai soát đã nằm sẵn trong repo, không phải cài.
 npx impeccable update --user --providers=claude --yes
 npx impeccable update --user --providers=codex --yes
 ```
+
+Xong khi: gõ `/` (Codex: `$`) ở repo web hoặc mobile thấy `impeccable`.
+
+**Làm mobile:** Flutter và Android SDK cài ở change `demo-local` của `superapp-mobile`, việc 1.1. Trang này chưa có bước đó.
 
 ## 7. Kiểm lần cuối
 

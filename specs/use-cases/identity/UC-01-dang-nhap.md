@@ -58,4 +58,4 @@ Người dùng có phiên hợp lệ. Mở mini-app không phải đăng nhập 
 | AC-01.7 | Phiên của An hết hạn, An không đăng xuất. X đã lưu khoá "k", An có một lựa chọn "tắt camera" chưa gửi được | Bình đăng nhập trên cùng máy, mở X | X không đọc được khoá "k". Máy chủ không có bản ghi nào của Bình. An đăng nhập lại thì lựa chọn của An được gửi | FR-1.17, FR-2.20 |
 | AC-01.8 | An đang mất mạng | An bấm đăng xuất, sau đó máy có mạng lại | App về màn hình đăng nhập ngay và không mở được mini-app nào. Có mạng lại thì phiên cũ không làm mới được | FR-1.25 |
 
-> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định.]
+> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định. Riêng việc giữ Keycloak đã chốt ở QD-75, M2 chỉ còn hỏi có nối SSO công ty không.]

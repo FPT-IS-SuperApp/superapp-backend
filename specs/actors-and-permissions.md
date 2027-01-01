@@ -39,7 +39,7 @@ Pipeline là một tài khoản hệ thống, không phải vai trò. Pipeline g
 
 > [MÂU THUẪN: MT-3. SRS gửi thông báo từ máy chủ qua Firebase. QD-19 chỉ cho hiện thông báo trên máy. SRS mục 6.7 nói nhóm đã đổi QD-19, sổ chưa ghi.]
 
-> [MÂU THUẪN: MT-12. SRS mục 2.2 ghi khi hệ thống đăng nhập hỏng, phiên còn hạn vẫn dùng được. QD-96 (đề xuất) đặt hạn token 5 phút, nên Keycloak hỏng quá 5 phút thì mọi phiên bị ngắt.]
+> [MÂU THUẪN: MT-12. SRS mục 2.2 ghi khi hệ thống đăng nhập hỏng, phiên còn hạn vẫn dùng được. QD-96 (đề xuất) đặt hạn token 5 phút, nên Keycloak hỏng quá 5 phút thì mọi phiên bị ngắt. Hai câu không trái hẳn nhau, nhưng "còn hạn" khi đó chỉ còn 5 phút.]
 
 ## Ma trận quyền
 

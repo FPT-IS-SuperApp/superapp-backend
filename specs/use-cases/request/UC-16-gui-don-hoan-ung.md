@@ -68,3 +68,5 @@ Có đúng một đơn ở "chờ quản lý", gắn với người gửi và ph
 | AC-16.13 | Kho ảnh đang hỏng | An gửi đơn có ảnh | Không có đơn nào được tạo. An thấy lỗi, nội dung đã nhập còn nguyên | FR-9.23 |
 
 > [MÂU THUẪN: MT-2. SRS lưu ảnh hoá đơn trên Cloudflare R2. QD-98 (đề xuất) giữ ảnh trên máy chủ lưu đơn, không đưa lên dịch vụ nước ngoài.]
+
+> [MÂU THUẪN: MT-15. SRS mục 5.1 xếp duyệt đơn và xác nhận chi vào đợt 1. RR-18 của chính SRS xếp thông báo từ máy chủ vào đợt 3, trong khi AC-17.1, AC-17.9, AC-17.10, AC-18.1, AC-18.5, AC-18.6 và bước 4 của UC-16 đòi có thông báo.]

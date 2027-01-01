@@ -65,6 +65,6 @@ Nhân viên phải dùng nhiều dịch vụ rời nhau. Doanh nghiệp cần m�
 | FR-1.26 | Khi đã tải và kiểm xong gói của phiên bản mới, app chủ phải xoá gói cũ của mini-app đó khỏi máy. | Gói mới tải lỗi thì chưa xoá gói cũ. Gói cũ đang mở thì xoá sau khi đóng.<br>AC-02.28 | Tham khảo sản phẩm thật: Alipay |
 | FR-1.27 | Khi nhận lệnh thu hồi một khoá ký, app chủ phải ngừng nhận mọi gói ký bằng khoá đó, đóng mini-app đang chạy bằng gói đó và xoá gói khỏi máy. | App nhận lệnh trong lần hỏi trạng thái (FR-1.9) và lúc mở mini-app, rồi nhớ lâu dài. App chỉ nhận lệnh được ký bằng khoá dự phòng.<br>AC-02.29 | Nhóm chốt 01/01/2027, SEC-3 |
 
-> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định.]
+> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định. Riêng việc giữ Keycloak đã chốt ở QD-75, M2 chỉ còn hỏi có nối SSO công ty không.]
 
 > [MÂU THUẪN: MT-11. SRS thu hồi khoá ký bị lộ bằng lệnh gửi tới app (FR-1.27, SEC-3, RR-20). QD-72 chỉ bỏ khoá cũ khi ra bản app mới, và chấp nhận app chưa cập nhật còn tin khoá đã lộ.]

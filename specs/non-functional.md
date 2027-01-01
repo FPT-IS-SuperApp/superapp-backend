@@ -55,13 +55,15 @@ Việc trong sheet: KT-01 đến KT-05, BE-07, BG-01 đến BG-03.
 | DOC-1 | Nhóm giao video hướng dẫn cho người dùng, đội phát triển và người duyệt. Một người chưa dùng hệ thống xem video và làm được việc chính của vai trò đó. |
 | DOC-2 | Nhóm giao video demo quay trên sản phẩm thật. Video đi hết luồng tải gói, duyệt, phát hành và sử dụng. |
 
-> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định.]
+> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định. Riêng việc giữ Keycloak đã chốt ở QD-75, M2 chỉ còn hỏi có nối SSO công ty không.]
 
 ## Compliance & Governance
 
 - Nhật ký: Nhật ký thao tác và lịch sử kiểm duyệt chỉ thêm, không sửa được từ CMS (FR-3.8, FR-7.4).
 - Quyết định của con người: AI Agent không phê duyệt và không phát hành (FR-6.5).
 - Giấy phép: Dùng thành phần bên thứ ba theo đúng giấy phép ở mục 6.5.
+
+> [MÂU THUẪN: MT-18. SEC-7 đòi CI quét mã và chặn gộp khi có lỗi mức cao. CI hiện chưa quét mã, và chưa repo nào bật ruleset nên CI đỏ vẫn gộp được.]
 
 ## Việc phần B phải thêm
 

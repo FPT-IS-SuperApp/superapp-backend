@@ -44,4 +44,4 @@ Nhóm chưa có số liệu để nói AI Agent tìm lỗi tốt tới đâu, v�
 | FR-8.6 | Trước lần đo cuối, người làm AI Agent phải không đọc được phần giữ riêng. | AC-10.5 | QD-32 |
 | FR-8.7 | Bản kết hợp đạt khi, gộp 3 lần chạy trên phần giữ riêng, tìm được ít nhất 80% lỗi mức Cao và 70% tổng số lỗi, và ít nhất 60% cảnh báo là đúng. Mỗi tỷ lệ là tổng số đúng của 3 lần chia cho tổng số lỗi, hoặc tổng số cảnh báo, của 3 lần. Cũng trên phần đó, trung bình số lỗi đúng của "chỉ AI" phải lớn hơn của "chỉ công cụ quét". | AC-10.4, AC-10.8 | QD-34, QD-51 |
 
-> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định.]
+> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định. Riêng việc giữ Keycloak đã chốt ở QD-75, M2 chỉ còn hỏi có nối SSO công ty không.]

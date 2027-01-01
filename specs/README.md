@@ -84,7 +84,7 @@ Câu chữ chép nguyên nên vẫn còn nhắc số mục của SRS. Tra ở đ
 |---|---|---|---|
 | 31/12/2026 | 0.1 | Thân Trịnh Minh Phúc | Bản nháp đầu tiên, viết từ đề bài, sheet công việc và báo cáo 31/12. |
 | 31/12/2026 | 0.2 | Nguyễn Bùi Gia Huy | Phần A: vai trò, ma trận quyền, vòng đời 9 trạng thái, 12 use case, 161 tiêu chí, 74 yêu cầu chức năng mới. |
-| 31/12/2026 | 0.3 | Không ghi trong file | Lấy phần A bản 0.2 làm gốc. Thêm ba mini-app, thông báo từ máy chủ và 31 ngoại lệ. Ngày 01/01/2027 sửa 15 chỗ theo danh sách của Huy. |
+| 31/12/2026 | 0.3 | Không ghi trong file | Lấy phần A bản 0.2 làm gốc. Thêm ba mini-app, thông báo từ máy chủ và 31 ngoại lệ. Các mục phi chức năng, dữ liệu và đặc tả gói lấy tạm, chờ phần B. Ngày 01/01/2027 sửa 15 chỗ theo danh sách của Huy. |
 | 01/01/2027 | Repo | Chuyển bằng script | Chuyển SRS 0.3 vào `specs/`, giữ nguyên câu chữ và mã. Từ đây lịch sử nằm trong git. |
 
 Thay đổi của bản 0.3 so với hai bản 0.2:

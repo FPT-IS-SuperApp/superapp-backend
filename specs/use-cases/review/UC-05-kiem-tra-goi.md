@@ -84,4 +84,4 @@ Phiên bản ở đúng một trong ba trạng thái "Chờ duyệt", "Không h�
 | AC-05.31 | Tài khoản database của worker, một phiên bản ở "Đang kiểm tra" | Dùng tài khoản đó đặt phiên bản sang "Đã duyệt" | Bị từ chối, trạng thái không đổi | FR-6.5, SEC-4 |
 | AC-05.32 | File app.js dòng 20 có một khoá gửi thông báo | Pipeline kiểm | Có phát hiện mức Cao ở app.js dòng 20, báo cáo che giá trị thật | FR-5.6 |
 
-> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định.]
+> [MÂU THUẪN: MT-5. SRS ghi năm điểm này là phương án đã chọn: Android, Keycloak, LLM bên ngoài, bộ mẫu tự làm, hạn 30/04/2027. QD-36 và QD-01 nói M1 đến M5 còn chờ mentor và không có mặc định. Riêng việc giữ Keycloak đã chốt ở QD-75, M2 chỉ còn hỏi có nối SSO công ty không.]
