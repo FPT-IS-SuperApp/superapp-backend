@@ -31,7 +31,7 @@ Các file còn lại: [glossary.md](glossary.md), [actors-and-permissions.md](ac
 
 - R và UC khai ở trường `id` đầu file. FR khai ở cột đầu bảng trong file R. AC khai ở cột đầu bảng trong file UC. Nơi khác chỉ dẫn mã.
 - Mã mới lấy số kế tiếp. Số đã bỏ không dùng lại.
-- Viết file mới từ `business-requirements/_template.md` và `use-cases/_template.md`.
+- Viết file mới từ `_template.md` trong cùng thư mục. Bảng mọi loại mẫu: [docs/README.md](../docs/README.md).
 - Chạy `node scripts/check-trace.mjs` để kiểm mã.
 
 Mã đã bỏ: UC-13, UC-15. UC-13 gộp vào UC-01, UC-15 thành UC-12.

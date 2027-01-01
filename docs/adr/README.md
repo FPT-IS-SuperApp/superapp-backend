@@ -1,6 +1,6 @@
 # Quyết định kiến trúc (ADR)
 
-ADR-1 đến ADR-13 chép từ kiến trúc v0.2 mục 9.1. ADR mới bắt đầu từ 14, mỗi ADR một file `ADR-14-<tên>.md`, viết từ [template.md](template.md), rồi thêm một dòng vào bảng này.
+ADR-1 đến ADR-13 chép từ kiến trúc v0.2 mục 9.1. ADR mới bắt đầu từ 14, mỗi ADR một file `ADR-14-<tên>.md`, viết từ [mẫu ADR](../_templates/adr.md), rồi thêm một dòng vào bảng này.
 
 "Đã chốt" nghĩa là Huy đã đồng ý trong [sổ quyết định](../decisions.md), mentor chưa duyệt. Mã ADR-1 đến ADR-10 là KT-1 đến KT-10 của kiến trúc bản 0.1.
 
