@@ -14,6 +14,9 @@ Repo này cũng giữ bản gốc nghiệp vụ của cả ba repo ở `specs/`,
 - Đưa bản mới lên, hoặc quay lại bản cũ: đọc `docs/shipping.md`.
 - Thêm hoặc đổi API: đọc `specs/actors-and-permissions.md` để biết vai trò nào được gọi.
 - Đọc hoặc kiểm gói mini-app: đọc `specs/mini-app-package.md` và `specs/finding-codes.md`.
+- Viết file mới trong `specs/` hoặc `docs/`: lấy mẫu theo bảng ở `docs/README.md`.
+- Vẽ hoặc sửa sơ đồ: đọc `specs/diagrams/README.md`. Chỉ dùng Mermaid trong `.md`.
+- Viết báo cáo review, pentest, hiệu năng, đối chiếu spec: file HTML trong `docs/audit-report/`, đọc `README.md` ở đó.
 - Chạy local hoặc deploy: đọc `README.md`. Cài máy từ đầu: đọc `docs/onboarding.md`.
 
 ## Kiến trúc và chỗ đặt code
@@ -82,7 +85,7 @@ node --test scripts/*.test.mjs
 ```
 
 Code PR có change thì thêm `node scripts/check-trace.mjs --change <tên>`. Trước khi mở PR, chạy skill `review-pr`.
-`scripts/check-trace.mjs`, `.agents/roles/`, skill `review-pr` và `ship-sprint` có bản gốc ở repo này. Sửa xong thì chép sang web và mobile.
+`scripts/check-trace.mjs`, `.github/workflows/spec-check.yml`, `.agents/roles/`, `openspec/schemas/superapp/`, `docs/audit-report/_template.html`, skill `review-pr` và `ship-sprint` có bản gốc ở repo này. Sửa xong thì chép sang web và mobile.
 
 ## graphify
 
