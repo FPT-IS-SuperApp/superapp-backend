@@ -63,7 +63,7 @@ Việc trong sheet: KT-01 đến KT-05, BE-07, BG-01 đến BG-03.
 - Quyết định của con người: AI Agent không phê duyệt và không phát hành (FR-6.5).
 - Giấy phép: Dùng thành phần bên thứ ba theo đúng giấy phép ở mục 6.5.
 
-> [MÂU THUẪN: MT-18. SEC-7 đòi CI quét mã và chặn gộp khi có lỗi mức cao. CI hiện chưa quét mã, và chưa repo nào bật ruleset nên CI đỏ vẫn gộp được.]
+> [MÂU THUẪN: MT-18. SEC-7 đòi CI quét mã và chặn gộp khi có lỗi mức cao. CI hiện chưa quét mã. Ruleset `bao-ve-main` (bật 01/01/2027) chỉ đòi một người duyệt, chưa đòi CI xanh, nên CI đỏ vẫn gộp được.]
 
 ## Việc phần B phải thêm
 

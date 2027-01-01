@@ -30,7 +30,7 @@ Vùng nhạy cảm gồm: giải nén và quét gói, đăng nhập và phân qu
 
 PR chỉ có cấu hình, công cụ hoặc tài liệu ngoài `specs/`: một người khác duyệt. Loại PR nào đụng vùng nhạy cảm cũng chạy thêm `security-reviewer`.
 
-Org đang dùng gói GitHub Free. Chưa có gì chặn nút gộp khi CI đỏ hoặc thiếu người duyệt, nên người bấm gộp tự kiểm hai điều đó (MT-18).
+`main` của cả ba repo có ruleset `bao-ve-main`: cần một người duyệt, mọi góp ý đã đóng, chỉ gộp kiểu squash, push thêm thì phải duyệt lại. CI đỏ chưa bị chặn, nên người bấm gộp tự xem CI (MT-18).
 
 ## Một story đi qua sáu bước
 
