@@ -3,7 +3,7 @@ id: UC-16
 context: request
 requirements: [R9]
 stories: [S51, S52, S60, S71, S77]
-repos: [backend, web]
+repos: [miniapps]
 ---
 
 # UC-16 Gửi đơn hoàn ứng

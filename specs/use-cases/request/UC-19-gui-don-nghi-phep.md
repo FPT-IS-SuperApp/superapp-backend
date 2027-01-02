@@ -3,7 +3,7 @@ id: UC-19
 context: request
 requirements: [R9]
 stories: [S56, S57, S60, S71]
-repos: [backend, web]
+repos: [miniapps]
 ---
 
 # UC-19 Gửi đơn nghỉ phép

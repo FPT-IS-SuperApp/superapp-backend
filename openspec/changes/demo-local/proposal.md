@@ -13,19 +13,19 @@ Nhóm cần một bản demo chạy thật trên máy local cho buổi họp th�
 - Thêm API cho app: danh sách mini-app, thông tin để mở, tải gói, lưu lựa chọn quyền.
 - Thêm kho gói là một thư mục trên máy, nằm sau interface để đổi sang R2.
 
-## Giả định chờ Phúc chốt
+## Giả định đã chốt
 
-Phúc đã yêu cầu viết spec trước khi viết code. Các điểm dưới đây là đề xuất, chưa phải quyết định.
+Phúc chốt ngày 02/01/2027 (QD-107). GD-3 theo QD-94 và QD-101, GD-6 theo QD-65.
 
 | Mã | Giả định | Lệch so với tài liệu |
 | --- | --- | --- |
 | GD-1 | Demo chỉ gồm luồng năm bước: tải gói, duyệt và phát hành, mở trên app, hỏi quyền, thu hồi. | Chưa đủ đợt 1 |
 | GD-2 | Đăng nhập bằng cách chọn tài khoản mẫu, không có mật khẩu, chưa có Keycloak. | FR-1.1, ADR-7 |
-| GD-3 | Gói lưu ở thư mục trên máy. Có khoá R2 thì chuyển. | QD-63 |
+| GD-3 | Gói lưu ở thư mục trên máy. Có khoá R2 thì chuyển. | Không, theo QD-94 |
 | GD-4 | App chạy trên điện thoại Android thật cắm USB, máy ảo để dự phòng. | Không |
 | GD-5 | Code demo được dùng tiếp, nên theo kiến trúc đã chốt. | Không |
-| GD-6 | Code nghiệp vụ mới chia thư mục theo module `catalog`, `review`, `release`. | Theo QD-65, chờ câu 5 vòng 2 |
-| GD-7 | Pipeline kiểm cấu trúc gói (một phần của S30, S31, S32) có ngay trong demo. | Kéo sớm từ đợt 2, chờ câu 2 vòng 2 |
+| GD-6 | Code nghiệp vụ mới chia thư mục theo module `catalog`, `review`, `release`. | Không, theo QD-65 |
+| GD-7 | Pipeline kiểm cấu trúc gói (một phần của S30, S31, S32) có ngay trong demo. | Kéo sớm từ đợt 2 |
 
 ## Không làm trong change này
 
