@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres # chỉ dùng trong CI, giống compose.yaml
+          POSTGRES_DB: superapp_test
+        ports:
+          - "5433:5432" # tests/conftest.py mặc định dùng cổng 5433
+        options: >-
+          --health-cmd "pg_isready -U postgres -d superapp_test -h 127.0.0.1"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Cài thư viện
+        run: uv sync --locked
+      - name: Định dạng
+        if: ${{ !cancelled() }}
+        run: uv run ruff format --check .
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: uv run ruff check .
+      - name: Test
+        if: ${{ !cancelled() }}
+        run: uv run pytest

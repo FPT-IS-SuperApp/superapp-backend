@@ -224,3 +224,6 @@ __marimo__/
 
 # Node (chỉ dùng cho .railway/railway.ts)
 node_modules/
+
+# Đồ thị của graphify, mỗi máy tự tạo
+graphify-out/

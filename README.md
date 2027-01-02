@@ -1,6 +1,11 @@
 # superapp-backend
 API FastAPI, worker kiểm duyệt gói, database và Docker Compose của Super App
 
+## Đọc trước
+- `AGENTS.md`: luật của repo, cho người và cho agent.
+- `specs/`: bản gốc nghiệp vụ của cả ba repo. Bắt đầu từ `specs/README.md`.
+- `docs/onboarding.md`: cài máy từ đầu. `docs/workflow.md`: từ story tới khi gộp. `docs/shipping.md`: đưa bản mới lên và quay lại bản cũ.
+
 ## Cấu trúc
 - `openapi/openapi.yaml`: hợp đồng API, **sửa file này trước khi code**. `tests/test_contract.py` báo lỗi nếu route lệch spec.
 - `app/api/`: FastAPI. `app/worker/`: worker. Cả hai dùng chung `app/models.py`, `app/db.py`, `app/config.py`.
