@@ -163,5 +163,5 @@ Chỉ thêm bảng. Quay lại bằng `alembic downgrade` về bản `create_job
 
 ## Open Questions
 
-- Phúc chốt GD-1 đến GD-7.
+- GD-1 đến GD-7 đã chốt (QD-107).
 - Ai tạo bucket R2 và giữ khoá?

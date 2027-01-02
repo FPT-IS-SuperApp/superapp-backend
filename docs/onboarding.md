@@ -20,7 +20,7 @@ Xong khi: cả sáu lệnh in ra số phiên bản, và Node từ 22.20 trở l�
 
 ## 2. Lấy code
 
-Ba repo phải nằm cạnh nhau trong cùng một thư mục, vì web và mobile đọc `../superapp-backend/specs/`.
+Bốn repo phải nằm cạnh nhau trong cùng một thư mục, vì các repo kia đọc `../superapp-backend/specs/`.
 
 ```powershell
 git config --global user.name "Tên của bạn"
@@ -30,6 +30,7 @@ mkdir superapp; cd superapp
 gh repo clone FPT-IS-SuperApp/superapp-backend
 gh repo clone FPT-IS-SuperApp/superapp-web
 gh repo clone FPT-IS-SuperApp/superapp-mobile
+gh repo clone FPT-IS-SuperApp/superapp-miniapps
 ```
 
 Xong khi: `ls superapp-backend/specs` thấy `README.md`. Clone được nhưng không push được thì xin quản trị viên của org `FPT-IS-SuperApp` cấp quyền ghi.
@@ -53,6 +54,7 @@ Vẫn đứng ở `superapp-backend`:
 
 ```powershell
 npm install -g @fission-ai/openspec@2.5.0
+npm install -g pnpm@12.23.0
 openspec config set telemetry.enabled false
 openspec store register . --id superapp-backend --yes
 openspec validate --all --strict

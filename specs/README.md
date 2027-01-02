@@ -39,7 +39,7 @@ Mã đã bỏ: UC-13, UC-15. UC-13 gộp vào UC-01, UC-15 thành UC-12.
 Frontmatter của use case:
 
 - `requirements` và `stories` lấy từ SRS. SRS ghi "App con" thì ở đây là R9. Hai mã story S5 và S16 không có trong SRS v0.3.
-- `repos` là **đề xuất, chưa duyệt**: repo nào phải có code để use case chạy được. Máy chủ lưu đơn (UC-16 đến UC-19) chưa có repo được chốt, xem [entities/request.md](entities/request.md).
+- `repos` là **đề xuất, chưa duyệt**: repo nào phải có code để use case chạy được. UC-16 đến UC-19 nằm ở `superapp-miniapps` (QD-106).
 - Bảng AC có thể dẫn FR của R khác với `requirements`. Trường này chép đúng SRS, không tự thêm.
 
 ## Ai được sửa

@@ -68,5 +68,3 @@ FR-2.24 chưa có việc trong sheet.
 | FR-2.26 | Khi người dùng bấm một thông báo, app chủ phải mở đúng mini-app đã gửi. Nếu chưa đăng nhập thì đăng nhập trước. Nếu mini-app đã bị gỡ hoặc thu hồi thì báo lý do như FR-1.8. | AC-03.26 | Rà ngoại lệ |
 | FR-2.27 | Khi máy chủ của một mini-app gọi API gửi thông báo, hệ thống phải kiểm khoá gửi thông báo riêng của mini-app đó. Nếu khoá sai, đã thu hồi hoặc của mini-app khác, thì từ chối. | Khoá chỉ nằm ở máy chủ của mini-app, không nằm trong gói.<br>AC-03.27 | Tham khảo sản phẩm thật: WeChat |
 | FR-2.28 | Nếu tài khoản người nhận bị khoá, hoặc mini-app không còn phiên bản đang phát hành, thì hệ thống phải không gửi thông báo và trả mã lỗi chung ở FR-2.24. | Có hiệu lực ngay khi gỡ hoặc thu hồi. Với tài khoản bị khoá thì tính từ lúc nền tảng biết.<br>AC-03.28, AC-17.11 | Tham khảo sản phẩm thật: Microsoft Teams |
-
-> [MÂU THUẪN: MT-17. QD-64 (đã chốt) để mini-app mẫu ở repo thứ tư. Change demo-local của superapp-web đặt mini-app hoàn ứng ở miniapps/reimbursement trong superapp-web.]

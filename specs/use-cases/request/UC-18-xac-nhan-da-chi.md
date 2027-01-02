@@ -3,7 +3,7 @@ id: UC-18
 context: request
 requirements: [R9]
 stories: [S54, S55, S60, S74, S76]
-repos: [backend, web]
+repos: [miniapps]
 ---
 
 # UC-18 Xác nhận đã chi

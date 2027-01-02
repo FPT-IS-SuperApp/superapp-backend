@@ -146,4 +146,4 @@ erDiagram
   }
 ```
 
-Database riêng, không nối bảng với nền tảng. Mã người gửi và mã phòng lấy từ API (QD-78). Repo chứa phần này còn chờ CH-08.
+Database riêng, không nối bảng với nền tảng. Mã người gửi và mã phòng lấy từ API (QD-78). Phần này nằm ở repo `superapp-miniapps` (QD-106).
