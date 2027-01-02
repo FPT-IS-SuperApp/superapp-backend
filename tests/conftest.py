@@ -5,6 +5,12 @@ TEST_DATABASE_URL = os.environ.get(
     "TEST_DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5433/superapp_test"
 )
 os.environ["DATABASE_URL"] = TEST_DATABASE_URL
+# Giá trị giả, để test không dùng khoá thật trong .env.
+os.environ["KEYCLOAK_ISSUER"] = "http://localhost:8080/realms/superapp"
+os.environ["KEYCLOAK_INTERNAL_URL"] = ""
+os.environ["KEYCLOAK_CLIENT_ID"] = "test-client"
+os.environ["KEYCLOAK_CLIENT_SECRET"] = "test-secret"
+os.environ["KEYCLOAK_REDIRECT_URI"] = "http://localhost:8000/auth/callback"
 
 import pytest  # noqa: E402
 from alembic import command  # noqa: E402
@@ -29,5 +35,5 @@ def db(migrated_database):
     from app.db import SessionLocal
 
     with SessionLocal.begin() as session:
-        session.execute(text("TRUNCATE jobs"))
+        session.execute(text("TRUNCATE jobs, departments, users CASCADE"))
     return SessionLocal

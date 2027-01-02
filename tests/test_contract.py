@@ -3,6 +3,7 @@ from pathlib import Path
 import yaml
 
 from app.api.main import app
+from scripts.gen_api_docs import OUTPUT, load_spec, render
 
 SPEC = Path(__file__).parents[1] / "openapi" / "openapi.yaml"
 
@@ -29,3 +30,8 @@ def test_app_matches_openapi_file():
 
     assert operations(generated) == operations(written)
     assert properties(generated) == properties(written)
+
+
+def test_api_docs_match_openapi_file():
+    message = "Chạy: uv run python scripts/gen_api_docs.py"
+    assert OUTPUT.read_text(encoding="utf-8") == render(load_spec()), message

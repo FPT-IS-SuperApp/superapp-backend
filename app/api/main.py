@@ -1,24 +1,17 @@
 import logging
-from typing import Literal
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.api import auth
+from app.api.schemas import Error, Status
 from app.db import engine
 
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Super App API", version="0.1.0")
-
-
-class Status(BaseModel):
-    status: Literal["ok"]
-
-
-class Error(BaseModel):
-    detail: str
+app.include_router(auth.router)
 
 
 @app.get("/health", operation_id="getHealth", tags=["system"])

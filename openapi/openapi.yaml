@@ -32,7 +32,88 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+  /auth/login:
+    get:
+      operationId: startLogin
+      summary: Chuyển trình duyệt sang trang đăng nhập của Keycloak
+      tags: [auth]
+      responses:
+        "302":
+          description: Chuyển sang Keycloak, kèm cookie tạm giữ lượt đăng nhập trong 10 phút
+        "503":
+          description: Chưa cấu hình đăng nhập
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /auth/callback:
+    get:
+      operationId: finishLogin
+      summary: Keycloak chuyển về đây sau khi người dùng đăng nhập, trả phiên có hạn 12 giờ
+      tags: [auth]
+      parameters:
+        - { name: code, in: query, schema: { type: string }, description: Mã dùng một lần để đổi lấy token }
+        - { name: state, in: query, schema: { type: string }, description: Phải khớp với cookie của lượt đăng nhập }
+        - { name: error, in: query, schema: { type: string }, description: Có khi người dùng huỷ hoặc Keycloak báo lỗi }
+      responses:
+        "200":
+          description: Đã đăng nhập
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Session" }
+        "400":
+          description: Lượt đăng nhập không hợp lệ, hết hạn hoặc bị huỷ
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "403":
+          description: Tài khoản đã bị khoá
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "502":
+          description: Không kết nối được Keycloak
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "503":
+          description: Chưa cấu hình đăng nhập
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /auth/logout:
+    post:
+      operationId: logout
+      summary: Huỷ phiên ở API và ở Keycloak
+      tags: [auth]
+      security: [{ HTTPBearer: [] }]
+      responses:
+        "204":
+          description: Đã huỷ phiên
+        "401":
+          description: Thiếu token
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /me:
+    get:
+      operationId: getMe
+      summary: Hồ sơ và vai trò của người đang đăng nhập
+      tags: [auth]
+      security: [{ HTTPBearer: [] }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/User" }
+        "401":
+          description: Thiếu token, token sai hoặc hết hạn
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
 components:
+  securitySchemes:
+    HTTPBearer: { type: http, scheme: bearer }
   schemas:
     Status:
       type: object
@@ -44,3 +125,21 @@ components:
       required: [detail]
       properties:
         detail: { type: string }
+    User:
+      type: object
+      required: [id, email, displayName, avatarUrl, roles]
+      properties:
+        id: { type: integer }
+        email: { type: string, example: an@example.com }
+        displayName: { type: string, example: An, description: Họ tên để hiện trên màn hình }
+        avatarUrl: { type: [string, "null"], description: Địa chỉ ảnh đại diện }
+        roles:
+          type: array
+          items: { type: string, enum: [user, developer, reviewer, admin] }
+    Session:
+      type: object
+      required: [accessToken, expiresAt, user]
+      properties:
+        accessToken: { type: string, description: "Gửi trong header Authorization: Bearer" }
+        expiresAt: { type: string, format: date-time, description: Lúc phiên hết hạn }
+        user: { $ref: "#/components/schemas/User" }

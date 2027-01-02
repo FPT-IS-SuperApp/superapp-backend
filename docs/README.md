@@ -13,6 +13,7 @@
 | Kiến trúc hệ thống | [HLD](_templates/hld.md) | `docs/architecture/hld.md` |
 | Thiết kế một module | [LLD](_templates/lld-module.md) | `docs/architecture/<module>.md` |
 | Chiến lược kiểm thử | [test](_templates/test-strategy.md) | `docs/test-strategy.md` |
+| Tài liệu API | Sinh từ `openapi/openapi.yaml` bằng `scripts/gen_api_docs.py`, không sửa tay | `docs/api.html` |
 | Báo cáo review, pentest, hiệu năng, đối chiếu spec | [HTML](audit-report/_template.html) | `docs/audit-report/` |
 
 Mẫu riêng của web (màn hình CMS, hàm SDK) và mobile (tính năng Flutter) nằm ở `docs/README.md` của từng repo.

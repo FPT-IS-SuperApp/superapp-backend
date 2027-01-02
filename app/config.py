@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -9,6 +9,15 @@ class Settings(BaseSettings):
 
     database_url: str
     worker_poll_seconds: float = 2.0
+
+    # Trống thì API vẫn chạy, chỉ đăng nhập trả 503.
+    # issuer là địa chỉ trình duyệt mở. internal_url là địa chỉ API gọi Keycloak, trống thì
+    # dùng issuer. Hai địa chỉ khác nhau khi API chạy trong Docker.
+    keycloak_issuer: str = ""
+    keycloak_internal_url: str = ""
+    keycloak_client_id: str = "superapp-backend"
+    keycloak_client_secret: SecretStr = SecretStr("")
+    keycloak_redirect_uri: str = ""
 
     @field_validator("database_url")
     @classmethod

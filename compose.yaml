@@ -19,6 +19,23 @@ services:
       timeout: 3s
       retries: 30
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://localhost:8080
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true" # để API gọi được qua http://keycloak:8080
+      KEYCLOAK_CLIENT_SECRET: local-only-secret
+      # Lấy từ file .env cạnh compose.yaml. Chỉ đọc ở lần chạy đầu, lúc tạo realm.
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-chua-cau-hinh}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-chua-cau-hinh}
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+      - ./keycloak:/opt/keycloak/data/import:ro
+
   migrate:
     <<: *app
     command: alembic upgrade head
@@ -27,6 +44,13 @@ services:
 
   api:
     <<: *app
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/superapp
+      KEYCLOAK_ISSUER: http://localhost:8080/realms/superapp
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080/realms/superapp
+      KEYCLOAK_CLIENT_ID: superapp-backend
+      KEYCLOAK_CLIENT_SECRET: local-only-secret
+      KEYCLOAK_REDIRECT_URI: http://localhost:8000/auth/callback
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
       migrate: { condition: service_completed_successfully }
@@ -38,4 +62,5 @@ services:
       migrate: { condition: service_completed_successfully }
 
 volumes:
+  keycloak-data:
   db-data:
