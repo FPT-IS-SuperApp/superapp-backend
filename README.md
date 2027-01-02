@@ -21,7 +21,7 @@ docker compose up --build
 API: http://localhost:8000/docs. Postgres: `localhost:5433`.
 
 ## Phát triển
-Cần [uv](https://docs.astral.sh/uv/). Chạy ngoài Docker thì copy `.env.example` thành `.env`.
+Cần [uv](https://docs.astral.sh/uv/). Chạy ngoài Docker thì tạo file `.env` và đặt `DATABASE_URL` (database của `docker compose` là `postgresql://postgres:postgres@localhost:5433/superapp`).
 ```powershell
 uv sync
 docker compose up -d db

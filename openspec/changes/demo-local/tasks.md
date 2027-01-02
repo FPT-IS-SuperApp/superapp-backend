@@ -7,7 +7,7 @@ Các giả định trong `proposal.md` đã chốt ngày 02/01/2027 (QD-107), đ
 - [ ] 1.1 Viết mọi endpoint, kiểu dữ liệu và mã lỗi trong `design.md` vào `openapi/openapi.yaml`; kiểm bằng một trình kiểm OpenAPI 3.1. Gộp cùng nhánh với code route, vì `tests/test_contract.py` đòi hai bên khớp nhau
 - [ ] 1.2 Viết `schemas/manifest.schema.json`; test nhận manifest mẫu và bắt được từng trường sai
 - [ ] 1.3 Thêm bảng vào `app/models.py` và một migration mới; `alembic upgrade head` rồi `downgrade` chạy được trên database trống
-- [ ] 1.4 Thêm `DEMO_MODE`, `PACKAGE_DIR` vào `app/config.py`, `.env.example`, `compose.yaml`, `.railway/railway.ts`; test giá trị mặc định là tắt
+- [ ] 1.4 Thêm `DEMO_MODE`, `PACKAGE_DIR` vào `app/config.py`, `compose.yaml`, `.railway/railway.ts`; test giá trị mặc định là tắt
 
 ## 2. Đăng nhập tạm và dữ liệu mẫu
 

@@ -93,7 +93,7 @@ Cần hiểu quan hệ giữa nhiều file thì chạy `graphify query "<câu h�
 
 ## Ranh giới
 
-- Không đọc, in hay commit `.env`. Thêm biến môi trường thì cập nhật đủ bốn nơi: `app/config.py`, `.env.example`, `compose.yaml`, `.railway/railway.ts`.
+- Không đọc, in hay commit `.env`. Thêm biến môi trường thì cập nhật đủ ba nơi: `app/config.py`, `compose.yaml`, `.railway/railway.ts`.
 - Không sửa migration đã gộp vào `main`. Cần đổi thì viết migration mới.
 - Không tự chạy `railway config apply`: resource thiếu trong `railway.ts` sẽ bị xoá trên Railway. Chỉ chạy `railway config plan` rồi đưa kết quả cho người dùng.
 - Không tạo `railway.json` hoặc `railway.toml`: Railway ngừng đọc hai file này từ 2027-01-01.
