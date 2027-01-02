@@ -45,6 +45,7 @@ Ví dụ, luật "không duyệt gói của đội mình" (FR-7.7): hàm kiểm 
 Luật cho code đang có:
 
 - Sửa `openapi/openapi.yaml` **trước** khi thêm hoặc đổi route, rồi viết code cho khớp. Mỗi route có `operation_id` trùng `operationId`. Ở spec PR thì hợp đồng chỉ ghi trong `design.md`, `openapi.yaml` đổi đầu tiên trong code PR.
+- Sửa `openapi/openapi.yaml` xong thì chạy `uv run python scripts/gen_api_docs.py` để sinh lại `docs/api.html`. Không sửa tay file HTML đó. `tests/test_contract.py` báo lỗi khi hai file lệch nhau.
 - SQLAlchemy chạy sync. Route truy cập database viết bằng `def`, không dùng `async def`.
 - API giao việc cho worker bằng cách thêm dòng vào bảng `jobs`. Handler đăng ký ở `app/worker/handlers.py` và không gọi `session.commit()`.
 - Code dùng chung đặt trực tiếp trong `app/`. Không import chéo giữa `app/api` và `app/worker`.
@@ -93,7 +94,7 @@ Cần hiểu quan hệ giữa nhiều file thì chạy `graphify query "<câu h�
 
 ## Ranh giới
 
-- Không đọc, in hay commit `.env`. Thêm biến môi trường thì cập nhật đủ bốn nơi: `app/config.py`, `.env.example`, `compose.yaml`, `.railway/railway.ts`.
+- Không đọc, in hay commit `.env`. Thêm biến môi trường thì cập nhật đủ ba nơi: `app/config.py`, `compose.yaml`, `.railway/railway.ts`.
 - Không sửa migration đã gộp vào `main`. Cần đổi thì viết migration mới.
 - Không tự chạy `railway config apply`: resource thiếu trong `railway.ts` sẽ bị xoá trên Railway. Chỉ chạy `railway config plan` rồi đưa kết quả cho người dùng.
 - Không tạo `railway.json` hoặc `railway.toml`: Railway ngừng đọc hai file này từ 2027-01-01.

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Sinh từ openapi/openapi.yaml bằng scripts/gen_api_docs.py. Không sửa tay. -->
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super App API</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#566173;--line:#d9dee6;--link:#1f5fa8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+.page{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1240px;margin:auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 16px;font-size:14px}
+nav a{display:block;padding:5px 8px;border-radius:5px;overflow-wrap:anywhere}
+nav a:hover{background:var(--line)}nav b{display:block;margin:16px 8px 4px}
+main{padding:24px;min-width:0}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:28px;margin:0 0 8px}h2{font-size:22px;margin:36px 0 12px}h3{font-size:17px;margin:0}
+h4{font-size:15px;margin:18px 0 6px}p{margin:6px 0;max-width:75ch}.mut{color:var(--mut)}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;
+  margin:0 0 16px;scroll-margin-top:16px}
+code,pre{font-family:Consolas,monospace;font-size:14px}h3 code{font-size:16px}
+pre{background:#1c2430;color:#eef2f7;padding:12px 14px;border-radius:6px;
+  overflow-x:auto;margin:6px 0}
+.m{display:inline-block;min-width:52px;padding:1px 7px;margin-right:6px;border-radius:4px;
+  color:#fff;text-align:center;font:600 12px/1.7 Consolas,monospace}
+.get{background:#1f5fa8}.post{background:#23705f}.put,.patch{background:#94560c}.delete{background:#b42318}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mut)}
+@media(max-width:800px){.page{display:block}nav{position:static;height:auto}}
+</style></head>
+<body><div class="page"><nav aria-label="Danh sách API"><b>Hệ thống</b>
+<a href="#getHealth"><span class="m get">GET</span>/health</a>
+<a href="#getReadiness"><span class="m get">GET</span>/health/ready</a>
+<b>Đăng nhập</b>
+<a href="#startLogin"><span class="m get">GET</span>/auth/login</a>
+<a href="#finishLogin"><span class="m get">GET</span>/auth/callback</a>
+<a href="#logout"><span class="m post">POST</span>/auth/logout</a>
+<a href="#getMe"><span class="m get">GET</span>/me</a>
+<b>Kiểu dữ liệu</b>
+<a href="#schema-Status">Status</a>
+<a href="#schema-Error">Error</a>
+<a href="#schema-User">User</a>
+<a href="#schema-Session">Session</a></nav>
+<main><h1>Super App API</h1><p class="mut">Phiên bản 0.1.0. Địa chỉ khi chạy local: <code>http://localhost:8000</code>. Trang này được sinh từ <code>openapi/openapi.yaml</code>.</p>
+<h2>Hệ thống</h2>
+<article id="getHealth"><h3><span class="m get">GET</span><code>/health</code></h3><p>Process đang chạy (không kiểm tra database)</p><p class="mut">Không cần token. operationId: <code>getHealth</code></p><h4>Kết quả</h4><div class="scroll"><table><tr><th>HTTP</th><th>Khi nào</th><th>Dữ liệu</th></tr><tr><td><b>200</b></td><td>OK</td><td><a href="#schema-Status">Status</a></td></tr></table></div><h4>Ví dụ kết quả 200</h4><p>application/json: <a href="#schema-Status">Status</a></p><pre>{
+  &quot;status&quot;: &quot;ok&quot;
+}</pre></article>
+<article id="getReadiness"><h3><span class="m get">GET</span><code>/health/ready</code></h3><p>Sẵn sàng nhận request (kết nối được database)</p><p class="mut">Không cần token. operationId: <code>getReadiness</code></p><h4>Kết quả</h4><div class="scroll"><table><tr><th>HTTP</th><th>Khi nào</th><th>Dữ liệu</th></tr><tr><td><b>200</b></td><td>Sẵn sàng</td><td><a href="#schema-Status">Status</a></td></tr><tr><td><b>503</b></td><td>Không kết nối được database</td><td><a href="#schema-Error">Error</a></td></tr></table></div><h4>Ví dụ kết quả 200</h4><p>application/json: <a href="#schema-Status">Status</a></p><pre>{
+  &quot;status&quot;: &quot;ok&quot;
+}</pre></article>
+<h2>Đăng nhập</h2>
+<article id="startLogin"><h3><span class="m get">GET</span><code>/auth/login</code></h3><p>Chuyển trình duyệt sang trang đăng nhập của Keycloak</p><p class="mut">Không cần token. operationId: <code>startLogin</code></p><h4>Kết quả</h4><div class="scroll"><table><tr><th>HTTP</th><th>Khi nào</th><th>Dữ liệu</th></tr><tr><td><b>302</b></td><td>Chuyển sang Keycloak, kèm cookie tạm giữ lượt đăng nhập trong 10 phút</td><td>Không có nội dung</td></tr><tr><td><b>503</b></td><td>Chưa cấu hình đăng nhập</td><td><a href="#schema-Error">Error</a></td></tr></table></div></article>
+<article id="finishLogin"><h3><span class="m get">GET</span><code>/auth/callback</code></h3><p>Keycloak chuyển về đây sau khi người dùng đăng nhập, trả phiên có hạn 12 giờ</p><p class="mut">Không cần token. operationId: <code>finishLogin</code></p><h4>Tham số</h4><div class="scroll"><table><tr><th>Tên</th><th>Vị trí</th><th>Kiểu</th><th>Bắt buộc</th><th>Ý nghĩa</th></tr><tr><td><code>code</code></td><td>query</td><td>string</td><td>Không</td><td>Mã dùng một lần để đổi lấy token</td></tr><tr><td><code>state</code></td><td>query</td><td>string</td><td>Không</td><td>Phải khớp với cookie của lượt đăng nhập</td></tr><tr><td><code>error</code></td><td>query</td><td>string</td><td>Không</td><td>Có khi người dùng huỷ hoặc Keycloak báo lỗi</td></tr></table></div><h4>Kết quả</h4><div class="scroll"><table><tr><th>HTTP</th><th>Khi nào</th><th>Dữ liệu</th></tr><tr><td><b>200</b></td><td>Đã đăng nhập</td><td><a href="#schema-Session">Session</a></td></tr><tr><td><b>400</b></td><td>Lượt đăng nhập không hợp lệ, hết hạn hoặc bị huỷ</td><td><a href="#schema-Error">Error</a></td></tr><tr><td><b>403</b></td><td>Tài khoản đã bị khoá</td><td><a href="#schema-Error">Error</a></td></tr><tr><td><b>502</b></td><td>Không kết nối được Keycloak</td><td><a href="#schema-Error">Error</a></td></tr><tr><td><b>503</b></td><td>Chưa cấu hình đăng nhập</td><td><a href="#schema-Error">Error</a></td></tr></table></div><h4>Ví dụ kết quả 200</h4><p>application/json: <a href="#schema-Session">Session</a></p><pre>{
+  &quot;accessToken&quot;: &quot;string&quot;,
+  &quot;expiresAt&quot;: &quot;2027-01-02T10:00:00Z&quot;,
+  &quot;user&quot;: {
+    &quot;id&quot;: 1,
+    &quot;email&quot;: &quot;an@example.com&quot;,
+    &quot;displayName&quot;: &quot;An&quot;,
+    &quot;avatarUrl&quot;: &quot;string&quot;,
+    &quot;roles&quot;: [
+      &quot;user&quot;
+    ]
+  }
+}</pre></article>
+<article id="logout"><h3><span class="m post">POST</span><code>/auth/logout</code></h3><p>Huỷ phiên ở API và ở Keycloak</p><p class="mut">Cần header <code>Authorization: Bearer &lt;accessToken&gt;</code>. operationId: <code>logout</code></p><h4>Kết quả</h4><div class="scroll"><table><tr><th>HTTP</th><th>Khi nào</th><th>Dữ liệu</th></tr><tr><td><b>204</b></td><td>Đã huỷ phiên</td><td>Không có nội dung</td></tr><tr><td><b>401</b></td><td>Thiếu token</td><td><a href="#schema-Error">Error</a></td></tr></table></div></article>
+<article id="getMe"><h3><span class="m get">GET</span><code>/me</code></h3><p>Hồ sơ và vai trò của người đang đăng nhập</p><p class="mut">Cần header <code>Authorization: Bearer &lt;accessToken&gt;</code>. operationId: <code>getMe</code></p><h4>Kết quả</h4><div class="scroll"><table><tr><th>HTTP</th><th>Khi nào</th><th>Dữ liệu</th></tr><tr><td><b>200</b></td><td>OK</td><td><a href="#schema-User">User</a></td></tr><tr><td><b>401</b></td><td>Thiếu token, token sai hoặc hết hạn</td><td><a href="#schema-Error">Error</a></td></tr></table></div><h4>Ví dụ kết quả 200</h4><p>application/json: <a href="#schema-User">User</a></p><pre>{
+  &quot;id&quot;: 1,
+  &quot;email&quot;: &quot;an@example.com&quot;,
+  &quot;displayName&quot;: &quot;An&quot;,
+  &quot;avatarUrl&quot;: &quot;string&quot;,
+  &quot;roles&quot;: [
+    &quot;user&quot;
+  ]
+}</pre></article>
+<h2>Kiểu dữ liệu</h2>
+<article id="schema-Status"><h3>Status</h3><div class="scroll"><table><tr><th>Trường</th><th>Kiểu</th><th>Luôn có</th><th>Ý nghĩa</th></tr><tr><td><code>status</code></td><td><code>&quot;ok&quot;</code></td><td>Có</td><td></td></tr></table></div></article>
+<article id="schema-Error"><h3>Error</h3><div class="scroll"><table><tr><th>Trường</th><th>Kiểu</th><th>Luôn có</th><th>Ý nghĩa</th></tr><tr><td><code>detail</code></td><td>string</td><td>Có</td><td></td></tr></table></div></article>
+<article id="schema-User"><h3>User</h3><div class="scroll"><table><tr><th>Trường</th><th>Kiểu</th><th>Luôn có</th><th>Ý nghĩa</th></tr><tr><td><code>id</code></td><td>integer</td><td>Có</td><td></td></tr><tr><td><code>email</code></td><td>string</td><td>Có</td><td></td></tr><tr><td><code>displayName</code></td><td>string</td><td>Có</td><td>Họ tên để hiện trên màn hình</td></tr><tr><td><code>avatarUrl</code></td><td>string hoặc null</td><td>Có</td><td>Địa chỉ ảnh đại diện</td></tr><tr><td><code>roles</code></td><td>mảng của <code>user</code> | <code>developer</code> | <code>reviewer</code> | <code>admin</code></td><td>Có</td><td></td></tr></table></div></article>
+<article id="schema-Session"><h3>Session</h3><div class="scroll"><table><tr><th>Trường</th><th>Kiểu</th><th>Luôn có</th><th>Ý nghĩa</th></tr><tr><td><code>accessToken</code></td><td>string</td><td>Có</td><td>Gửi trong header Authorization: Bearer</td></tr><tr><td><code>expiresAt</code></td><td>string (date-time)</td><td>Có</td><td>Lúc phiên hết hạn</td></tr><tr><td><code>user</code></td><td><a href="#schema-User">User</a></td><td>Có</td><td></td></tr></table></div></article></main></div></body></html>
